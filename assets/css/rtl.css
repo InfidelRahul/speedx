@@ -1,0 +1,302 @@
+/**
+ * RTL (Right-to-Left) Styles
+ *
+ * Overrides for Arabic, Hebrew, Persian, and other RTL languages.
+ *
+ * @package SpeedX
+ * @since 1.0.0
+ */
+
+/* ==========================================================================
+   Base RTL Overrides
+   ========================================================================== */
+
+body.rtl {
+    direction: rtl;
+    text-align: right;
+}
+
+body.rtl .container,
+body.rtl .site-content {
+    direction: rtl;
+}
+
+/* ==========================================================================
+   Header RTL
+   ========================================================================== */
+
+body.rtl .header-logo {
+    margin-left: auto;
+    margin-right: 0;
+}
+
+body.rtl .main-navigation ul {
+    padding-right: 0;
+    padding-left: auto;
+}
+
+body.rtl .main-navigation li {
+    float: right;
+    margin-left: 20px;
+    margin-right: 0;
+}
+
+body.rtl .mobile-menu-toggle {
+    left: 20px;
+    right: auto;
+}
+
+body.rtl .header-search-form input {
+    padding-left: 40px;
+    padding-right: 15px;
+}
+
+body.rtl .header-search-submit {
+    left: 5px;
+    right: auto;
+}
+
+/* Dropdown menus */
+body.rtl .main-navigation .sub-menu {
+    right: 0;
+    left: auto;
+    text-align: right;
+}
+
+body.rtl .main-navigation .menu-item-has-children > a::after {
+    margin-right: 5px;
+    margin-left: 0;
+    transform: rotate(-90deg);
+}
+
+/* ==========================================================================
+   Blog & Archive RTL
+   ========================================================================== */
+
+body.rtl .post-grid .post-card {
+    text-align: right;
+}
+
+body.rtl .post-meta {
+    padding-right: 0;
+    padding-left: auto;
+}
+
+body.rtl .post-meta span {
+    margin-left: 15px;
+    margin-right: 0;
+}
+
+body.rtl .post-meta span:last-child {
+    margin-left: 0;
+}
+
+body.rtl .read-more-button {
+    padding-left: 0;
+    padding-right: 20px;
+}
+
+body.rtl .read-more-button::before {
+    right: 0;
+    left: auto;
+    transform: rotate(180deg);
+}
+
+/* ==========================================================================
+   Single Post RTL
+   ========================================================================== */
+
+body.rtl .entry-content blockquote {
+    border-left: none;
+    border-right: 4px solid var(--speedx-primary);
+    padding-left: 0;
+    padding-right: 20px;
+    margin-left: 0;
+    margin-right: 20px;
+}
+
+body.rtl .entry-content ul,
+body.rtl .entry-content ol {
+    padding-right: 20px;
+    padding-left: 0;
+}
+
+body.rtl .author-box {
+    text-align: right;
+}
+
+body.rtl .author-avatar {
+    float: right;
+    margin-left: 20px;
+    margin-right: 0;
+}
+
+body.rtl .share-buttons {
+    padding-right: 0;
+}
+
+body.rtl .share-buttons li {
+    margin-left: 10px;
+    margin-right: 0;
+}
+
+/* ==========================================================================
+   Sidebar RTL
+   ========================================================================== */
+
+body.rtl .sidebar .widget {
+    text-align: right;
+}
+
+body.rtl .widget-title {
+    border-left: none;
+    border-right: 3px solid var(--speedx-primary);
+    padding-left: 0;
+    padding-right: 15px;
+}
+
+body.rtl .widget ul {
+    padding-right: 0;
+}
+
+body.rtl .widget ul li {
+    padding-left: 0;
+    padding-right: 15px;
+}
+
+body.rtl .widget ul li::before {
+    right: 0;
+    left: auto;
+}
+
+/* ==========================================================================
+   WooCommerce RTL
+   ========================================================================== */
+
+body.rtl .woocommerce ul.products li.product {
+    text-align: right;
+}
+
+body.rtl .product_title {
+    text-align: right;
+}
+
+body.rtl .woocommerce div.product .woocommerce-tabs ul.tabs li {
+    margin-left: 0;
+    margin-right: -1px;
+}
+
+body.rtl .woocommerce .cart-collaterals .cart_totals {
+    float: left;
+}
+
+body.rtl .woocommerce-checkout #payment {
+    padding-left: 0;
+    padding-right: 20px;
+}
+
+body.rtl .mini-cart-dropdown {
+    left: 0;
+    right: auto;
+    text-align: right;
+}
+
+/* ==========================================================================
+   Footer RTL
+   ========================================================================== */
+
+body.rtl .footer-widgets {
+    text-align: right;
+}
+
+body.rtl .footer-widget {
+    padding-left: 0;
+    padding-right: 15px;
+}
+
+body.rtl .copyright-text {
+    text-align: right;
+}
+
+body.rtl .footer-social-icons {
+    padding-left: 0;
+}
+
+body.rtl .footer-social-icons li {
+    margin-left: 10px;
+    margin-right: 0;
+}
+
+/* ==========================================================================
+   Forms RTL
+   ========================================================================== */
+
+body.rtl input[type="text"],
+body.rtl input[type="email"],
+body.rtl input[type="url"],
+body.rtl input[type="password"],
+body.rtl textarea {
+    text-align: right;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+body.rtl input[type="checkbox"],
+body.rtl input[type="radio"] {
+    margin-left: 5px;
+    margin-right: 0;
+}
+
+/* ==========================================================================
+   Accessibility Toolbar RTL
+   ========================================================================== */
+
+body.rtl .accessibility-toolbar {
+    left: 0;
+    right: auto;
+}
+
+body.rtl .accessibility-toolbar button {
+    margin-left: 5px;
+    margin-right: 0;
+}
+
+/* ==========================================================================
+   Builder Elements RTL
+   ========================================================================== */
+
+body.rtl .speedx-builder-row {
+    direction: rtl;
+}
+
+body.rtl .builder-element {
+    text-align: right;
+}
+
+body.rtl .social-icons-list {
+    padding-right: 0;
+}
+
+body.rtl .social-icons-list li {
+    margin-left: 10px;
+    margin-right: 0;
+}
+
+/* ==========================================================================
+   Responsive RTL
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    body.rtl .main-navigation ul {
+        text-align: right;
+    }
+
+    body.rtl .header-logo {
+        margin-left: 0;
+    }
+
+    body.rtl .post-grid .post-card {
+        margin-left: 0;
+        margin-right: 0;
+    }
+}
