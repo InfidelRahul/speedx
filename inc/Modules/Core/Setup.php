@@ -12,7 +12,7 @@
  * @since 1.0.0
  */
 
-namespace Neomorph\Modules\Core;
+namespace SpeedX\Modules\Core;
 
 // Prevent direct access
 if ( ! defined( 'ABSPATH' ) ) {
@@ -25,11 +25,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Setup {
 
     /**
-     * Register the module
+     * Initialize the module
      *
      * @return void
      */
-    public function register() {
+    public function init() {
         add_action( 'after_setup_theme', [ $this, 'theme_setup' ], 10 );
         add_action( 'init', [ $this, 'register_menus' ], 10 );
         add_action( 'init', [ $this, 'register_image_sizes' ], 10 );

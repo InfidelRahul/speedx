@@ -66,14 +66,17 @@ class Bootstrap {
         // Core modules
         $core_modules = [
             'Setup',
+            'DarkMode',
+            'Typography',
+            'Colors',
         ];
 
         foreach ( $core_modules as $module_name ) {
-            $class_name = '\\Neomorph\\Modules\\Core\\' . $module_name;
+            $class_name = '\\SpeedX\\Modules\\Core\\' . $module_name;
             if ( class_exists( $class_name ) ) {
                 $instance = new $class_name();
-                if ( method_exists( $instance, 'register' ) ) {
-                    $instance->register();
+                if ( method_exists( $instance, 'init' ) ) {
+                    $instance->init();
                     self::$modules[ $module_name ] = $instance;
                 }
             }
