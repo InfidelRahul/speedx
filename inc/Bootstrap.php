@@ -172,6 +172,16 @@ class Bootstrap {
             }
         }
 
+        // Single Post module
+        $single_class = '\\SpeedX\\Modules\\Single\\Single';
+        if ( class_exists( $single_class ) ) {
+            $single_instance = new $single_class();
+            if ( method_exists( $single_instance, 'init' ) ) {
+                $single_instance->init();
+                self::$modules['Single'] = $single_instance;
+            }
+        }
+
         /**
          * Filter the list of registered modules
          *
