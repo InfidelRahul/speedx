@@ -1,7 +1,7 @@
 <?php
 /**
  * REST API Module
- * 
+ *
  * Extends WordPress REST API with custom endpoints.
  *
  * @package SpeedX
@@ -10,12 +10,15 @@
 
 namespace SpeedX\Modules\Api;
 
-use SpeedX\Core\Abstracts\Module;
-use WP_REST_Server;
-use WP_REST_Request;
-use WP_REST_Response;
+// Prevent direct access
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
 
-class RestApi extends Module {
+/**
+ * REST API Class
+ */
+class RestApi {
 
     /**
      * API namespace
@@ -30,8 +33,8 @@ class RestApi extends Module {
      * @return void
      */
     public function init() {
-        add_action('rest_api_init', [$this, 'register_endpoints']);
-        add_filter('rest_pre_serve_request', [$this, 'handle_cors'], 10, 4);
+        add_action( 'rest_api_init', [ $this, 'register_endpoints' ] );
+        add_filter( 'rest_pre_serve_request', [ $this, 'handle_cors' ], 10, 4 );
     }
 
     /**
@@ -41,160 +44,116 @@ class RestApi extends Module {
      */
     public function register_endpoints() {
         // Builder endpoint
-        register_rest_route(self::NAMESPACE, '/builder', [
-            'methods' => WP_REST_Server::CREATABLE,
-            'callback' => [$this, 'save_builder_layout'],
-            'permission_callback' => [$this, 'check_builder_permission'],
-            'args' => $this->get_builder_args(),
-        ]);
+        register_rest_route( self::NAMESPACE, '/builder', [
+            'methods'             => \WP_REST_Server::CREATABLE,
+            'callback'            => [ $this, 'save_builder_layout' ],
+            'permission_callback' => [ $this, 'check_builder_permission' ],
+            'args'                => $this->get_builder_args(),
+        ] );
 
-        // Dark mode toggle endpoint
-        register_rest_route(self::NAMESPACE, '/dark-mode', [
-            'methods' => WP_REST_Server::CREATABLE,
-            'callback' => [$this, 'toggle_dark_mode'],
+        // Dark mode preference endpoint
+        register_rest_route( self::NAMESPACE, '/dark-mode', [
+            'methods'             => \WP_REST_Server::CREATABLE,
+            'callback'            => [ $this, 'update_dark_mode' ],
             'permission_callback' => '__return_true',
-            'args' => [
+            'args'                => [
                 'mode' => [
-                    'required' => true,
-                    'type' => 'string',
-                    'enum' => ['light', 'dark', 'system'],
+                    'required'          => true,
+                    'type'              => 'string',
+                    'sanitize_callback' => 'sanitize_text_field',
+                    'enum'              => [ 'light', 'dark', 'auto' ],
                 ],
             ],
-        ]);
+        ] );
 
         // Frontend edit endpoint
-        register_rest_route(self::NAMESPACE, '/frontend-edit', [
-            'methods' => WP_REST_Server::EDITABLE,
-            'callback' => [$this, 'update_frontend_field'],
-            'permission_callback' => [$this, 'check_edit_permission'],
-            'args' => [
+        register_rest_route( self::NAMESPACE, '/frontend-edit', [
+            'methods'             => \WP_REST_Server::EDITABLE,
+            'callback'            => [ $this, 'frontend_edit' ],
+            'permission_callback' => [ $this, 'check_edit_permission' ],
+            'args'                => [
                 'post_id' => [
-                    'required' => true,
-                    'type' => 'integer',
+                    'required'          => true,
+                    'type'              => 'integer',
+                    'sanitize_callback' => 'absint',
                 ],
-                'field' => [
-                    'required' => true,
-                    'type' => 'string',
+                'field'   => [
+                    'required'          => true,
+                    'type'              => 'string',
+                    'sanitize_callback' => 'sanitize_text_field',
                 ],
-                'value' => [
-                    'required' => true,
-                    'type' => 'string',
+                'value'   => [
+                    'required'          => true,
+                    'type'              => 'string',
+                    'sanitize_callback' => 'wp_kses_post',
                 ],
             ],
-        ]);
+        ] );
 
         // AJAX proxy endpoint
-        register_rest_route(self::NAMESPACE, '/ajax-proxy', [
-            'methods' => WP_REST_Server::ALLMETHODS,
-            'callback' => [$this, 'ajax_proxy'],
+        register_rest_route( self::NAMESPACE, '/ajax-proxy', [
+            'methods'             => \WP_REST_Server::CREATABLE,
+            'callback'            => [ $this, 'ajax_proxy' ],
             'permission_callback' => '__return_true',
-        ]);
+            'args'                => [
+                'action' => [
+                    'required'          => true,
+                    'type'              => 'string',
+                    'sanitize_callback' => 'sanitize_text_field',
+                ],
+                'data'   => [
+                    'required'          => false,
+                    'type'              => 'array',
+                    'sanitize_callback' => [ $this, 'sanitize_array' ],
+                ],
+            ],
+        ] );
+
+        // Sidebar widgets endpoint
+        register_rest_route( self::NAMESPACE, '/sidebars', [
+            'methods'             => \WP_REST_Server::READABLE,
+            'callback'            => [ $this, 'get_sidebars' ],
+            'permission_callback' => [ $this, 'check_edit_permission' ],
+        ] );
+
+        // WooCommerce quick view endpoint
+        register_rest_route( self::NAMESPACE, '/product-quick-view', [
+            'methods'             => \WP_REST_Server::READABLE,
+            'callback'            => [ $this, 'product_quick_view' ],
+            'permission_callback' => '__return_true',
+            'args'                => [
+                'product_id' => [
+                    'required'          => true,
+                    'type'              => 'integer',
+                    'sanitize_callback' => 'absint',
+                ],
+            ],
+        ] );
     }
 
     /**
      * Save builder layout
      *
-     * @param WP_REST_Request $request
-     * @return WP_REST_Response
+     * @param \WP_REST_Request $request The request object.
+     * @return \WP_REST_Response
      */
-    public function save_builder_layout(WP_REST_Request $request) {
-        $layout_type = sanitize_text_field($request->get_param('layout_type'));
-        $layout_data = $request->get_param('layout_data');
+    public function save_builder_layout( $request ) {
+        $post_id = $request->get_param( 'post_id' );
+        $layout  = $request->get_param( 'layout' );
 
-        if (!in_array($layout_type, ['header', 'footer'])) {
-            return new WP_REST_Response([
-                'success' => false,
-                'message' => __('Invalid layout type.', 'speedx'),
-            ], 400);
+        if ( ! $post_id || ! $layout ) {
+            return new \WP_REST_Response(
+                [ 'success' => false, 'message' => __( 'Invalid data.', 'speedx' ) ],
+                400
+            );
         }
 
-        $option_name = 'speedx_' . $layout_type . '_layout';
-        update_option($option_name, wp_json_encode($layout_data));
+        update_post_meta( $post_id, '_speedx_builder_data', $layout );
 
-        return new WP_REST_Response([
-            'success' => true,
-            'message' => sprintf(__('%s layout saved successfully.', 'speedx'), ucfirst($layout_type)),
-        ]);
-    }
-
-    /**
-     * Toggle dark mode
-     *
-     * @param WP_REST_Request $request
-     * @return WP_REST_Response
-     */
-    public function toggle_dark_mode(WP_REST_Request $request) {
-        $mode = sanitize_text_field($request->get_param('mode'));
-        
-        // Set cookie for 1 year
-        setcookie('speedx_dark_mode', $mode, time() + YEAR_IN_SECONDS, '/');
-
-        return new WP_REST_Response([
-            'success' => true,
-            'mode' => $mode,
-        ]);
-    }
-
-    /**
-     * Update frontend field
-     *
-     * @param WP_REST_Request $request
-     * @return WP_REST_Response
-     */
-    public function update_frontend_field(WP_REST_Request $request) {
-        $post_id = absint($request->get_param('post_id'));
-        $field = sanitize_text_field($request->get_param('field'));
-        $value = sanitize_textarea_field($request->get_param('value'));
-
-        if (!current_user_can('edit_post', $post_id)) {
-            return new WP_REST_Response([
-                'success' => false,
-                'message' => __('Permission denied.', 'speedx'),
-            ], 403);
-        }
-
-        $allowed_fields = ['post_title', 'post_content', 'post_excerpt'];
-        
-        if (!in_array($field, $allowed_fields)) {
-            return new WP_REST_Response([
-                'success' => false,
-                'message' => __('Invalid field.', 'speedx'),
-            ], 400);
-        }
-
-        $post_data = [
-            'ID' => $post_id,
-            $field => $value,
-        ];
-
-        $result = wp_update_post($post_data);
-
-        if (is_wp_error($result)) {
-            return new WP_REST_Response([
-                'success' => false,
-                'message' => $result->get_error_message(),
-            ], 500);
-        }
-
-        return new WP_REST_Response([
-            'success' => true,
-            'message' => __('Field updated successfully.', 'speedx'),
-        ]);
-    }
-
-    /**
-     * AJAX proxy handler
-     *
-     * @param WP_REST_Request $request
-     * @return WP_REST_Response
-     */
-    public function ajax_proxy(WP_REST_Request $request) {
-        // Proxy AJAX requests through REST API
-        do_action('wp_ajax_' . $request->get_param('action'));
-        
-        return new WP_REST_Response([
-            'success' => true,
-        ]);
+        return new \WP_REST_Response(
+            [ 'success' => true, 'message' => __( 'Layout saved successfully.', 'speedx' ) ],
+            200
+        );
     }
 
     /**
@@ -203,52 +162,215 @@ class RestApi extends Module {
      * @return bool
      */
     public function check_builder_permission() {
-        return current_user_can('manage_options');
+        return current_user_can( 'edit_posts' );
     }
 
     /**
-     * Check edit permission
-     *
-     * @param WP_REST_Request $request
-     * @return bool
-     */
-    public function check_edit_permission(WP_REST_Request $request) {
-        $post_id = absint($request->get_param('post_id'));
-        return current_user_can('edit_post', $post_id);
-    }
-
-    /**
-     * Get builder endpoint arguments
+     * Get builder arguments
      *
      * @return array
      */
     private function get_builder_args() {
         return [
-            'layout_type' => [
-                'required' => true,
-                'type' => 'string',
-                'enum' => ['header', 'footer'],
+            'post_id' => [
+                'required'          => true,
+                'type'              => 'integer',
+                'sanitize_callback' => 'absint',
             ],
-            'layout_data' => [
-                'required' => true,
-                'type' => 'array',
+            'layout'  => [
+                'required'          => true,
+                'type'              => 'array',
+                'sanitize_callback' => [ $this, 'sanitize_array' ],
             ],
         ];
     }
 
     /**
-     * Handle CORS headers
+     * Update dark mode preference
      *
-     * @param bool $served
-     * @param WP_REST_Request $request
-     * @param WP_REST_Response $response
+     * @param \WP_REST_Request $request The request object.
+     * @return \WP_REST_Response
+     */
+    public function update_dark_mode( $request ) {
+        $mode = $request->get_param( 'mode' );
+
+        // Set cookie for 30 days
+        setcookie( 'speedx_dark_mode', $mode, time() + ( 30 * DAY_IN_SECONDS ), '/' );
+
+        return new \WP_REST_Response(
+            [ 'success' => true, 'mode' => $mode ],
+            200
+        );
+    }
+
+    /**
+     * Frontend edit handler
+     *
+     * @param \WP_REST_Request $request The request object.
+     * @return \WP_REST_Response
+     */
+    public function frontend_edit( $request ) {
+        $post_id = $request->get_param( 'post_id' );
+        $field   = $request->get_param( 'field' );
+        $value   = $request->get_param( 'value' );
+
+        $allowed_fields = [ 'post_title', 'post_content', 'post_excerpt' ];
+
+        if ( ! in_array( $field, $allowed_fields, true ) ) {
+            return new \WP_REST_Response(
+                [ 'success' => false, 'message' => __( 'Invalid field.', 'speedx' ) ],
+                400
+            );
+        }
+
+        $result = wp_update_post(
+            [
+                'ID'    => $post_id,
+                $field  => $value,
+            ]
+        );
+
+        if ( is_wp_error( $result ) ) {
+            return new \WP_REST_Response(
+                [ 'success' => false, 'message' => $result->get_error_message() ],
+                500
+            );
+        }
+
+        return new \WP_REST_Response(
+            [ 'success' => true, 'message' => __( 'Content updated successfully.', 'speedx' ) ],
+            200
+        );
+    }
+
+    /**
+     * Check edit permission
+     *
      * @return bool
      */
-    public function handle_cors($served, $request, $response) {
-        header('Access-Control-Allow-Origin: *');
-        header('Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS');
-        header('Access-Control-Allow-Headers: Content-Type, Authorization, X-WP-Nonce');
-        
+    public function check_edit_permission() {
+        return current_user_can( 'edit_posts' );
+    }
+
+    /**
+     * AJAX proxy handler
+     *
+     * @param \WP_REST_Request $request The request object.
+     * @return \WP_REST_Response
+     */
+    public function ajax_proxy( $request ) {
+        $action = $request->get_param( 'action' );
+        $data   = $request->get_param( 'data' );
+
+        do_action( "speedx_ajax_{$action}", $data );
+
+        return new \WP_REST_Response(
+            [ 'success' => true, 'message' => __( 'Action processed.', 'speedx' ) ],
+            200
+        );
+    }
+
+    /**
+     * Get sidebars
+     *
+     * @return \WP_REST_Response
+     */
+    public function get_sidebars() {
+        global $wp_registered_sidebars;
+
+        $sidebars = [];
+
+        foreach ( $wp_registered_sidebars as $sidebar ) {
+            $sidebars[] = [
+                'id'          => $sidebar['id'],
+                'name'        => $sidebar['name'],
+                'description' => $sidebar['description'],
+            ];
+        }
+
+        return new \WP_REST_Response( $sidebars, 200 );
+    }
+
+    /**
+     * Product quick view handler
+     *
+     * @param \WP_REST_Request $request The request object.
+     * @return \WP_REST_Response
+     */
+    public function product_quick_view( $request ) {
+        $product_id = $request->get_param( 'product_id' );
+        $product    = wc_get_product( $product_id );
+
+        if ( ! $product ) {
+            return new \WP_REST_Response(
+                [ 'success' => false, 'message' => __( 'Product not found.', 'speedx' ) ],
+                404
+            );
+        }
+
+        $html = sprintf(
+            '<div class="speedx-quick-view-product">
+                <div class="speedx-quick-view-image">%s</div>
+                <div class="speedx-quick-view-details">
+                    <h3>%s</h3>
+                    <p class="speedx-quick-view-price">%s</p>
+                    <div class="speedx-quick-view-description">%s</div>
+                    %s
+                </div>
+            </div>',
+            $product->get_image( 'medium' ),
+            $product->get_name(),
+            $product->get_price_html(),
+            wpautop( $product->get_short_description() ),
+            $product->is_purchasable() ? $product->add_to_cart_url() : ''
+        );
+
+        return new \WP_REST_Response(
+            [ 'success' => true, 'html' => $html ],
+            200
+        );
+    }
+
+    /**
+     * Handle CORS headers
+     *
+     * @param bool             $served Whether the request has already been served.
+     * @param \WP_HTTP_Response $result Result to send to the client.
+     * @param \WP_REST_Request  $request Request used to generate the response.
+     * @param \WP_REST_Server   $server Server instance.
+     * @return bool
+     */
+    public function handle_cors( $served, $result, $request, $server ) {
+        $origin = get_http_origin();
+
+        if ( $origin ) {
+            header( 'Access-Control-Allow-Origin: ' . esc_url_raw( $origin ) );
+            header( 'Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS' );
+            header( 'Access-Control-Allow-Credentials: true' );
+        }
+
         return $served;
+    }
+
+    /**
+     * Sanitize array recursively
+     *
+     * @param array $data The array to sanitize.
+     * @return array
+     */
+    public function sanitize_array( $data ) {
+        if ( ! is_array( $data ) ) {
+            return sanitize_text_field( $data );
+        }
+
+        foreach ( $data as $key => $value ) {
+            if ( is_array( $value ) ) {
+                $data[ $key ] = $this->sanitize_array( $value );
+            } else {
+                $data[ $key ] = sanitize_text_field( $value );
+            }
+        }
+
+        return $data;
     }
 }

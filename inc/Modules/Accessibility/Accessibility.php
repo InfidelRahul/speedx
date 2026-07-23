@@ -2,7 +2,7 @@
 /**
  * Accessibility Module
  *
- * Implements accessibility features and WCAG compliance.
+ * Implements WCAG compliance features and accessibility improvements.
  *
  * @package SpeedX
  * @since 1.0.0
@@ -10,9 +10,15 @@
 
 namespace SpeedX\Modules\Accessibility;
 
-use SpeedX\Core\Abstracts\Module;
+// Prevent direct access
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
 
-class Accessibility extends Module {
+/**
+ * Accessibility Class
+ */
+class Accessibility {
 
     /**
      * Initialize module
@@ -20,12 +26,25 @@ class Accessibility extends Module {
      * @return void
      */
     public function init() {
-        add_action('wp_enqueue_scripts', [$this, 'enqueue_assets']);
-        add_filter('body_class', [$this, 'add_accessibility_classes']);
-        add_action('wp_footer', [$this, 'render_skip_link']);
-        add_action('wp_footer', [$this, 'render_accessibility_toolbar']);
-        add_filter('nav_menu_link_attributes', [$this, 'add_menu_accessibility_attrs'], 10, 3);
-        add_filter('image_downsize', [$this, 'ensure_alt_text'], 10, 3);
+        add_action( 'wp_body_open', [ $this, 'skip_to_content' ] );
+        add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_assets' ] );
+        add_filter( 'nav_menu_link_attributes', [ $this, 'add_aria_to_menu_links' ], 10, 3 );
+        add_filter( 'wp_get_attachment_image_attributes', [ $this, 'add_alt_if_missing' ], 10, 2 );
+        add_action( 'wp_footer', [ $this, 'render_accessibility_toolbar' ] );
+        add_filter( 'body_class', [ $this, 'add_accessibility_body_classes' ] );
+    }
+
+    /**
+     * Add skip to content link
+     *
+     * @return void
+     */
+    public function skip_to_content() {
+        ?>
+        <a class="speedx-skip-to-content" href="#main-content">
+            <?php esc_html_e( 'Skip to content', 'speedx' ); ?>
+        </a>
+        <?php
     }
 
     /**
@@ -34,51 +53,61 @@ class Accessibility extends Module {
      * @return void
      */
     public function enqueue_assets() {
-        wp_enqueue_script(
-            'speedx-accessibility',
-            SPEEDX_ASSETS_URL . '/js/accessibility.js',
-            [],
-            SPEEDX_VERSION,
-            true
-        );
-
         wp_enqueue_style(
             'speedx-accessibility',
-            SPEEDX_ASSETS_URL . '/css/accessibility.css',
+            SPEEDX_ASSETS_URL . 'css/accessibility.css',
             [],
             SPEEDX_VERSION
         );
+
+        wp_enqueue_script(
+            'speedx-accessibility',
+            SPEEDX_ASSETS_URL . 'js/accessibility.js',
+            [ 'jquery' ],
+            SPEEDX_VERSION,
+            true
+        );
     }
 
     /**
-     * Add accessibility-related body classes
+     * Add ARIA attributes to menu links
      *
-     * @param array $classes
+     * @param array    $atts The HTML attributes for the link.
+     * @param \WP_Post $item The current menu item.
+     * @param object   $args The menu arguments.
      * @return array
      */
-    public function add_accessibility_classes($classes) {
-        // Check if reduce motion is preferred
-        $classes[] = 'no-js';
-        
-        // Add class for high contrast mode if enabled
-        if (get_option('speedx_high_contrast_mode')) {
-            $classes[] = 'high-contrast-mode';
+    public function add_aria_to_menu_links( $atts, $item, $args ) {
+        // Add aria-current for current page
+        if ( in_array( 'current-menu-item', $item->classes, true ) ) {
+            $atts['aria-current'] = 'page';
         }
 
-        return $classes;
+        // Add aria-label for external links
+        $url = $item->url;
+        if ( strpos( $url, home_url() ) === false && strpos( $url, '#' ) !== 0 ) {
+            /* translators: %s: Link title */
+            $atts['aria-label'] = sprintf( __( '%s (opens in a new tab)', 'speedx' ), $item->title );
+            $atts['target']     = '_blank';
+            $atts['rel']        = 'noopener noreferrer';
+        }
+
+        return $atts;
     }
 
     /**
-     * Render skip to content link
+     * Add alt text if missing from images
      *
-     * @return void
+     * @param array  $attr Attributes for the image markup.
+     * @param object $attachment Image attachment post.
+     * @return array
      */
-    public function render_skip_link() {
-        ?>
-        <a class="skip-link screen-reader-text" href="#content">
-            <?php esc_html_e('Skip to content', 'speedx'); ?>
-        </a>
-        <?php
+    public function add_alt_if_missing( $attr, $attachment ) {
+        if ( empty( $attr['alt'] ) ) {
+            $attr['alt'] = get_the_title( $attachment->ID );
+        }
+
+        return $attr;
     }
 
     /**
@@ -88,69 +117,51 @@ class Accessibility extends Module {
      */
     public function render_accessibility_toolbar() {
         ?>
-        <div id="speedx-a11y-toolbar" class="a11y-toolbar" role="region" aria-label="<?php esc_attr_e('Accessibility Tools', 'speedx'); ?>">
-            <button class="a11y-btn a11y-resize-text" aria-label="<?php esc_attr_e('Increase text size', 'speedx'); ?>" data-action="resize-text">
-                <span aria-hidden="true">A+</span>
+        <div class="speedx-accessibility-toolbar" role="region" aria-label="<?php esc_attr_e( 'Accessibility Tools', 'speedx' ); ?>">
+            <button class="speedx-a11y-btn" data-action="resize-text-plus" aria-label="<?php esc_attr_e( 'Increase text size', 'speedx' ); ?>">
+                <span class="dashicons dashicons-plus"></span>
+                <span class="screen-reader-text"><?php esc_html_e( 'A+', 'speedx' ); ?></span>
             </button>
-            <button class="a11y-btn a11y-contrast" aria-label="<?php esc_attr_e('Toggle high contrast', 'speedx'); ?>" data-action="toggle-contrast">
-                <span aria-hidden="true">◐</span>
+            <button class="speedx-a11y-btn" data-action="resize-text-minus" aria-label="<?php esc_attr_e( 'Decrease text size', 'speedx' ); ?>">
+                <span class="dashicons dashicons-minus"></span>
+                <span class="screen-reader-text"><?php esc_html_e( 'A-', 'speedx' ); ?></span>
             </button>
-            <button class="a11y-btn a11y-dyslexic" aria-label="<?php esc_attr_e('Enable dyslexia-friendly font', 'speedx'); ?>" data-action="toggle-dyslexic">
-                <span aria-hidden="true">📖</span>
+            <button class="speedx-a11y-btn" data-action="high-contrast" aria-label="<?php esc_attr_e( 'Toggle high contrast mode', 'speedx' ); ?>">
+                <span class="dashicons dashicons-admin-appearance"></span>
+                <span class="screen-reader-text"><?php esc_html_e( 'Contrast', 'speedx' ); ?></span>
             </button>
-            <button class="a11y-btn a11y-focus" aria-label="<?php esc_attr_e('Highlight focusable elements', 'speedx'); ?>" data-action="toggle-focus">
-                <span aria-hidden="true">🔍</span>
+            <button class="speedx-a11y-btn" data-action="dyslexia-font" aria-label="<?php esc_attr_e( 'Toggle dyslexia-friendly font', 'speedx' ); ?>">
+                <span class="dashicons dashicons-editor-textcolor"></span>
+                <span class="screen-reader-text"><?php esc_html_e( 'Dyslexia Font', 'speedx' ); ?></span>
+            </button>
+            <button class="speedx-a11y-btn" data-action="focus-highlight" aria-label="<?php esc_attr_e( 'Toggle focus highlight', 'speedx' ); ?>">
+                <span class="dashicons dashicons-visibility"></span>
+                <span class="screen-reader-text"><?php esc_html_e( 'Focus', 'speedx' ); ?></span>
             </button>
         </div>
         <?php
     }
 
     /**
-     * Add accessibility attributes to menu links
+     * Add accessibility body classes
      *
-     * @param array   $atts
-     * @param object  $item
-     * @param object  $args
+     * @param array $classes Array of body classes.
      * @return array
      */
-    public function add_menu_accessibility_attrs($atts, $item, $args) {
-        // Add aria-current for current menu item
-        if (in_array('current-menu-item', $item->classes)) {
-            $atts['aria-current'] = 'page';
+    public function add_accessibility_body_classes( $classes ) {
+        // Check for accessibility modes from cookies
+        if ( isset( $_COOKIE['speedx_high_contrast'] ) && '1' === $_COOKIE['speedx_high_contrast'] ) {
+            $classes[] = 'speedx-high-contrast';
         }
 
-        // Add aria-label for external links
-        if (strpos($item->url, home_url()) === false) {
-            $atts['aria-label'] = sprintf(
-                __('%s (opens in a new tab)', 'speedx'),
-                $item->title
-            );
-            $atts['target'] = '_blank';
-            $atts['rel'] = 'noopener noreferrer';
+        if ( isset( $_COOKIE['speedx_dyslexia_font'] ) && '1' === $_COOKIE['speedx_dyslexia_font'] ) {
+            $classes[] = 'speedx-dyslexia-font';
         }
 
-        return $atts;
-    }
-
-    /**
-     * Ensure images have alt text
-     *
-     * @param mixed  $downsize
-     * @param int    $id
-     * @param string $size
-     * @return mixed
-     */
-    public function ensure_alt_text($downsize, $id, $size) {
-        $alt_text = get_post_meta($id, '_wp_attachment_image_alt', true);
-        
-        if (empty($alt_text)) {
-            // Set default alt text from image title
-            $image_title = get_the_title($id);
-            if (!empty($image_title)) {
-                update_post_meta($id, '_wp_attachment_image_alt', $image_title);
-            }
+        if ( isset( $_COOKIE['speedx_focus_highlight'] ) && '1' === $_COOKIE['speedx_focus_highlight'] ) {
+            $classes[] = 'speedx-focus-highlight';
         }
-        
-        return $downsize;
+
+        return $classes;
     }
 }

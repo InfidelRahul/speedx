@@ -9,7 +9,7 @@
  * @since 1.0.0
  */
 
-namespace Neomorph;
+namespace SpeedX;
 
 // Prevent direct access
 if ( ! defined( 'ABSPATH' ) ) {
