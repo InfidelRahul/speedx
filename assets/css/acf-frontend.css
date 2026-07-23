@@ -1,0 +1,176 @@
+/**
+ * ACF Frontend Styles
+ *
+ * Styles for ACF blocks on the frontend.
+ *
+ * @package SpeedX
+ * @since 1.0.0
+ */
+
+/* Hero Block */
+.speedx-hero {
+    position: relative;
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    background-size: cover;
+    background-position: center;
+}
+
+.speedx-hero__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1;
+}
+
+.speedx-hero__content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 2rem;
+}
+
+.speedx-hero__title {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.speedx-hero__subtitle {
+    font-size: 1.25rem;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+}
+
+.speedx-hero__button {
+    display: inline-block;
+    padding: 1rem 2rem;
+    background: #3b82f6;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: 600;
+    transition: background 0.3s ease;
+}
+
+.speedx-hero__button:hover {
+    background: #2563eb;
+}
+
+/* Features Block */
+.speedx-features {
+    padding: 4rem 2rem;
+    background: #f9fafb;
+}
+
+.speedx-features__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.speedx-feature-card {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.speedx-feature-card:hover {
+    transform: translateY(-5px);
+}
+
+.speedx-feature-card__icon {
+    font-size: 2.5rem;
+    color: #3b82f6;
+    margin-bottom: 1rem;
+}
+
+.speedx-feature-card__title {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: #1f2937;
+}
+
+.speedx-feature-card__desc {
+    color: #6b7280;
+    line-height: 1.6;
+}
+
+/* Team Block */
+.speedx-team {
+    padding: 4rem 2rem;
+}
+
+.speedx-team__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.speedx-team-card {
+    text-align: center;
+}
+
+.speedx-team-card__image {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 1.5rem;
+    border: 4px solid #e5e7eb;
+}
+
+.speedx-team-card__name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    color: #1f2937;
+}
+
+.speedx-team-card__position {
+    color: #3b82f6;
+    font-weight: 500;
+    margin-bottom: 1rem;
+}
+
+.speedx-team-card__social {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.speedx-team-card__social a {
+    color: #6b7280;
+    font-size: 1.25rem;
+    transition: color 0.3s ease;
+}
+
+.speedx-team-card__social a:hover {
+    color: #3b82f6;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .speedx-hero__title {
+        font-size: 2rem;
+    }
+
+    .speedx-features__grid,
+    .speedx-team__grid {
+        grid-template-columns: 1fr;
+    }
+}
