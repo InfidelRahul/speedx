@@ -1,0 +1,95 @@
+{
+  "templates": [
+    {
+      "id": "agency-pro",
+      "name": "Agency Pro",
+      "category": "business",
+      "description": "A modern, professional template for digital agencies and creative studios. Features bold typography, smooth animations, and a portfolio showcase.",
+      "screenshot_url": "https://demo.speedx.theme/screenshots/agency-pro.jpg",
+      "preview_url": "https://demo.speedx.theme/preview/agency-pro/",
+      "packages": [
+        "content/agency-pro.xml",
+        "options/agency-pro.json",
+        "widgets/agency-pro.wie"
+      ],
+      "required_plugins": [
+        "elementor",
+        "contact-form-7"
+      ]
+    },
+    {
+      "id": "tech-blog",
+      "name": "Tech Blog",
+      "category": "blog",
+      "description": "Clean and minimal blog template optimized for tech news, tutorials, and reviews. Includes dark mode support and reading time estimates.",
+      "screenshot_url": "https://demo.speedx.theme/screenshots/tech-blog.jpg",
+      "preview_url": "https://demo.speedx.theme/preview/tech-blog/",
+      "packages": [
+        "content/tech-blog.xml",
+        "options/tech-blog.json",
+        "widgets/tech-blog.wie"
+      ],
+      "required_plugins": []
+    },
+    {
+      "id": "fashion-shop",
+      "name": "Fashion Shop",
+      "category": "shop",
+      "description": "Elegant WooCommerce template for fashion and apparel stores. Features product quick view, size guides, and wishlist functionality.",
+      "screenshot_url": "https://demo.speedx.theme/screenshots/fashion-shop.jpg",
+      "preview_url": "https://demo.speedx.theme/preview/fashion-shop/",
+      "packages": [
+        "content/fashion-shop.xml",
+        "options/fashion-shop.json",
+        "widgets/fashion-shop.wie"
+      ],
+      "required_plugins": [
+        "woocommerce"
+      ]
+    },
+    {
+      "id": "creative-portfolio",
+      "name": "Creative Portfolio",
+      "category": "portfolio",
+      "description": "Visual-first portfolio template for photographers, designers, and artists. Masonry gallery layout with lightbox support.",
+      "screenshot_url": "https://demo.speedx.theme/screenshots/creative-portfolio.jpg",
+      "preview_url": "https://demo.speedx.theme/preview/creative-portfolio/",
+      "packages": [
+        "content/creative-portfolio.xml",
+        "options/creative-portfolio.json",
+        "widgets/creative-portfolio.wie"
+      ],
+      "required_plugins": []
+    },
+    {
+      "id": "restaurant-deluxe",
+      "name": "Restaurant Deluxe",
+      "category": "business",
+      "description": "Sophisticated template for restaurants and cafes. Includes menu builder, reservation form, and location finder.",
+      "screenshot_url": "https://demo.speedx.theme/screenshots/restaurant-deluxe.jpg",
+      "preview_url": "https://demo.speedx.theme/preview/restaurant-deluxe/",
+      "packages": [
+        "content/restaurant-deluxe.xml",
+        "options/restaurant-deluxe.json",
+        "widgets/restaurant-deluxe.wie"
+      ],
+      "required_plugins": [
+        "contact-form-7"
+      ]
+    },
+    {
+      "id": "fitness-gym",
+      "name": "Fitness & Gym",
+      "category": "business",
+      "description": "Energetic template for fitness centers, gyms, and personal trainers. Features class schedules, trainer profiles, and membership plans.",
+      "screenshot_url": "https://demo.speedx.theme/screenshots/fitness-gym.jpg",
+      "preview_url": "https://demo.speedx.theme/preview/fitness-gym/",
+      "packages": [
+        "content/fitness-gym.xml",
+        "options/fitness-gym.json",
+        "widgets/fitness-gym.wie"
+      ],
+      "required_plugins": []
+    }
+  ]
+}
