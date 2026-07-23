@@ -192,6 +192,16 @@ class Bootstrap {
             }
         }
 
+        // Redux Options module
+        $redux_class = '\\SpeedX\\Modules\\Options\\ReduxConfig';
+        if ( class_exists( $redux_class ) ) {
+            $redux_instance = new $redux_class();
+            if ( method_exists( $redux_instance, 'init' ) ) {
+                $redux_instance::init();
+                self::$modules['ReduxOptions'] = $redux_instance;
+            }
+        }
+
         /**
          * Filter the list of registered modules
          *
