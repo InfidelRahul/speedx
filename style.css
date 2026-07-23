@@ -1,0 +1,119 @@
+/*
+ * Theme Name: SpeedX
+ * Theme URI: https://github.com/InfidelRahul/SpeedX
+ * Author: InfidelRahul
+ * Author URI: https://github.com/InfidelRahul
+ * Description: A high-performance, accessible WordPress theme with modern features including dark mode, header/footer builder, AJAX navigation, and WooCommerce integration.
+ * Version: 1.0.0
+ * Requires at least: 6.0
+ * Tested up to: 6.4
+ * Requires PHP: 7.4
+ * License: GPL v2 or later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
+ * Text Domain: speedx
+ * Domain Path: /languages
+ * Tags: accessibility-ready, block-styles, custom-logo, editor-style, featured-images, flexible-header, footer-widgets, full-width-template, news, photography, portfolio, rtl-language-support, theme-options, translation-ready, wide-blocks
+ */
+
+/* CSS Reset and Base Styles */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Accessibility: Skip Link */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 9999;
+    padding: 1rem;
+    background: #000;
+    color: #fff;
+    text-decoration: none;
+}
+
+.skip-link:focus {
+    left: 0;
+}
+
+/* WordPress Core Alignment */
+.alignnone {
+    margin: 0;
+}
+
+.aligncenter {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.alignright {
+    float: right;
+    margin-left: 1rem;
+}
+
+.alignleft {
+    float: left;
+    margin-right: 1rem;
+}
+
+.alignwide {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.alignfull {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Utility Classes */
+.screen-reader-text {
+    clip: rect(1px, 1px, 1px, 1px);
+    position: absolute !important;
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+}
+
+.screen-reader-text:focus {
+    background-color: #f1f1f1;
+    clip: auto !important;
+    color: #21759b;
+    display: block;
+    font-size: 0.875rem;
+    font-weight: bold;
+    height: auto;
+    left: 5px;
+    line-height: normal;
+    padding: 15px 23px 14px;
+    text-decoration: none;
+    top: 5px;
+    width: auto;
+    z-index: 100000;
+}
