@@ -182,6 +182,16 @@ class Bootstrap {
             }
         }
 
+        // Sidebar module
+        $sidebar_class = '\\SpeedX\\Modules\\Sidebar\\Sidebar';
+        if ( class_exists( $sidebar_class ) ) {
+            $sidebar_instance = new $sidebar_class();
+            if ( method_exists( $sidebar_instance, 'init' ) ) {
+                $sidebar_instance->init();
+                self::$modules['Sidebar'] = $sidebar_instance;
+            }
+        }
+
         /**
          * Filter the list of registered modules
          *
