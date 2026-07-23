@@ -212,6 +212,16 @@ class Bootstrap {
             }
         }
 
+        // Customizer module (Prompt-17)
+        $customizer_class = '\\SpeedX\\Modules\\Customizer\\Customizer';
+        if ( class_exists( $customizer_class ) ) {
+            $customizer_instance = new $customizer_class();
+            if ( method_exists( $customizer_instance, 'init' ) ) {
+                $customizer_instance->init();
+                self::$modules['Customizer'] = $customizer_instance;
+            }
+        }
+
         /**
          * Filter the list of registered modules
          *
