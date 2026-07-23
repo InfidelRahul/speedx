@@ -1,0 +1,140 @@
+<?php
+/**
+ * Frontend Edit Module
+ *
+ * Enables inline editing of content directly on the frontend.
+ *
+ * @package SpeedX
+ * @since 1.0.0
+ */
+
+namespace SpeedX\Modules\FrontendEdit;
+
+use SpeedX\Core\Abstracts\Module;
+
+class FrontendEdit extends Module {
+
+    /**
+     * Initialize module
+     *
+     * @return void
+     */
+    public function init() {
+        if (!is_user_logged_in() || !current_user_can('edit_posts')) {
+            return;
+        }
+
+        add_action('wp_enqueue_scripts', [$this, 'enqueue_assets']);
+        add_action('wp_footer', [$this, 'render_edit_button']);
+        add_action('wp_ajax_speedx_inline_edit', [$this, 'handle_inline_edit']);
+    }
+
+    /**
+     * Enqueue frontend edit assets
+     *
+     * @return void
+     */
+    public function enqueue_assets() {
+        wp_enqueue_script(
+            'speedx-frontend-edit',
+            SPEEDX_ASSETS_URL . '/js/frontend-edit.js',
+            ['jquery'],
+            SPEEDX_VERSION,
+            true
+        );
+
+        wp_localize_script('speedx-frontend-edit', 'speedxFrontendEdit', [
+            'ajaxUrl' => admin_url('admin-ajax.php'),
+            'nonce' => wp_create_nonce('speedx_frontend_edit_nonce'),
+            'strings' => [
+                'save' => __('Save', 'speedx'),
+                'cancel' => __('Cancel', 'speedx'),
+                'editing' => __('Editing...', 'speedx'),
+                'saved' => __('Saved!', 'speedx'),
+                'error' => __('Error saving.', 'speedx'),
+            ],
+        ]);
+
+        wp_enqueue_style(
+            'speedx-frontend-edit',
+            SPEEDX_ASSETS_URL . '/css/frontend-edit.css',
+            [],
+            SPEEDX_VERSION
+        );
+    }
+
+    /**
+     * Render edit button in footer
+     *
+     * @return void
+     */
+    public function render_edit_button() {
+        if (!is_singular()) {
+            return;
+        }
+
+        $post_id = get_the_ID();
+        ?>
+        <div id="speedx-edit-controls" style="display:none;">
+            <button id="speedx-edit-toggle" class="speedx-edit-btn">
+                <?php esc_html_e('Edit Content', 'speedx'); ?>
+            </button>
+        </div>
+        <?php
+    }
+
+    /**
+     * Handle inline edit AJAX request
+     *
+     * @return void
+     */
+    public function handle_inline_edit() {
+        // Verify nonce
+        if (!isset($_POST['nonce']) || !wp_verify_nonce($_POST['nonce'], 'speedx_frontend_edit_nonce')) {
+            wp_send_json_error([
+                'message' => __('Security check failed.', 'speedx')
+            ], 403);
+        }
+
+        $post_id = isset($_POST['post_id']) ? absint($_POST['post_id']) : 0;
+        $field = isset($_POST['field']) ? sanitize_text_field($_POST['field']) : '';
+        $value = isset($_POST['value']) ? sanitize_textarea_field($_POST['value']) : '';
+
+        if (!$post_id || !$field) {
+            wp_send_json_error([
+                'message' => __('Invalid parameters.', 'speedx')
+            ], 400);
+        }
+
+        if (!current_user_can('edit_post', $post_id)) {
+            wp_send_json_error([
+                'message' => __('Permission denied.', 'speedx')
+            ], 403);
+        }
+
+        $allowed_fields = ['post_title', 'post_content', 'post_excerpt'];
+        if (!in_array($field, $allowed_fields)) {
+            wp_send_json_error([
+                'message' => __('Field not allowed for editing.', 'speedx')
+            ], 400);
+        }
+
+        $post_data = [
+            'ID' => $post_id,
+            $field => $value,
+        ];
+
+        $result = wp_update_post($post_data);
+
+        if (is_wp_error($result)) {
+            wp_send_json_error([
+                'message' => $result->get_error_message()
+            ], 500);
+        }
+
+        wp_send_json_success([
+            'message' => __('Content updated successfully.', 'speedx'),
+            'field' => $field,
+        ]);
+    }
+}

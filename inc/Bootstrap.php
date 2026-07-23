@@ -121,6 +121,46 @@ class Bootstrap {
                 self::$modules['RestApi'] = $api_instance;
             }
         }
+        
+        // Frontend Edit module
+        $frontend_edit_class = '\\SpeedX\\Modules\\FrontendEdit\\FrontendEdit';
+        if ( class_exists( $frontend_edit_class ) ) {
+            $frontend_edit_instance = new $frontend_edit_class();
+            if ( method_exists( $frontend_edit_instance, 'init' ) ) {
+                $frontend_edit_instance->init();
+                self::$modules['FrontendEdit'] = $frontend_edit_instance;
+            }
+        }
+        
+        // Accessibility module
+        $accessibility_class = '\\SpeedX\\Modules\\Accessibility\\Accessibility';
+        if ( class_exists( $accessibility_class ) ) {
+            $accessibility_instance = new $accessibility_class();
+            if ( method_exists( $accessibility_instance, 'init' ) ) {
+                $accessibility_instance->init();
+                self::$modules['Accessibility'] = $accessibility_instance;
+            }
+        }
+        
+        // Performance module
+        $performance_class = '\\SpeedX\\Modules\\Performance\\Performance';
+        if ( class_exists( $performance_class ) ) {
+            $performance_instance = new $performance_class();
+            if ( method_exists( $performance_instance, 'init' ) ) {
+                $performance_instance->init();
+                self::$modules['Performance'] = $performance_instance;
+            }
+        }
+        
+        // WooCommerce module
+        $woocommerce_class = '\\SpeedX\\Modules\\WooCommerce\\WooCommerce';
+        if ( class_exists( $woocommerce_class ) ) {
+            $woocommerce_instance = new $woocommerce_class();
+            if ( method_exists( $woocommerce_instance, 'init' ) ) {
+                $woocommerce_instance->init();
+                self::$modules['WooCommerce'] = $woocommerce_instance;
+            }
+        }
 
         /**
          * Filter the list of registered modules
