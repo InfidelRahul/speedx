@@ -1,0 +1,52 @@
+/*
+Theme Name: SpeedX Child
+Theme URI: https://github.com/InfidelRahul/SpeedX
+Description: Child theme for SpeedX - A high-performance, accessibility-ready WordPress theme.
+Author: InfidelRahul
+Author URI: https://github.com/InfidelRahul
+Template: speedx
+Version: 1.0.0
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: speedx-child
+*/
+
+/* ==========================================
+   PARENT THEME STYLESHEET LOADING
+   This automatically loads the parent theme's style.css
+   ========================================== */
+
+/* 
+ * Common Customizations - Uncomment to use 
+ * ----------------------------------------
+ */
+
+/* Example: Override primary color */
+/*
+:root {
+    --speedx-primary-color: #ff6b35;
+}
+*/
+
+/* Example: Custom font for headings */
+/*
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Georgia', serif !important;
+}
+*/
+
+/* Example: Adjust site width */
+/*
+.speedx-site-container {
+    max-width: 1400px;
+}
+*/
+
+/* Example: Hide author box on single posts */
+/*
+.single-post .speedx-author-box {
+    display: none;
+}
+*/
+
+/* Add your custom CSS below this line */
