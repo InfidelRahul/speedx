@@ -101,6 +101,26 @@ class Bootstrap {
                 self::$modules['BuilderRenderer'] = $renderer_instance;
             }
         }
+        
+        // AJAX Handler module
+        $ajax_class = '\\SpeedX\\Modules\\Ajax\\AjaxHandler';
+        if ( class_exists( $ajax_class ) ) {
+            $ajax_instance = new $ajax_class();
+            if ( method_exists( $ajax_instance, 'init' ) ) {
+                $ajax_instance->init();
+                self::$modules['AjaxHandler'] = $ajax_instance;
+            }
+        }
+        
+        // REST API module
+        $api_class = '\\SpeedX\\Modules\\Api\\RestApi';
+        if ( class_exists( $api_class ) ) {
+            $api_instance = new $api_class();
+            if ( method_exists( $api_instance, 'init' ) ) {
+                $api_instance->init();
+                self::$modules['RestApi'] = $api_instance;
+            }
+        }
 
         /**
          * Filter the list of registered modules
