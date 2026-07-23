@@ -202,6 +202,16 @@ class Bootstrap {
             }
         }
 
+        // Blocks module
+        $blocks_class = '\\SpeedX\\Modules\\Blocks\\BlockRegistrar';
+        if ( class_exists( $blocks_class ) ) {
+            $blocks_instance = new $blocks_class();
+            if ( method_exists( $blocks_instance, 'init' ) ) {
+                $blocks_instance->init();
+                self::$modules['Blocks'] = $blocks_instance;
+            }
+        }
+
         /**
          * Filter the list of registered modules
          *

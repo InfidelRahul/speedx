@@ -1,0 +1,164 @@
+/**
+ * SpeedX Blocks Editor Styles
+ * 
+ * Ensures custom blocks look identical in the editor and on the frontend.
+ * Handles alignment, spacing, and typography previews.
+ * 
+ * @package SpeedX
+ * @since 1.0.0
+ */
+
+/* Post Grid Block Styles */
+.speedx-post-grid {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+
+.speedx-post-card {
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.speedx-post-card:hover {
+    transform: translateY(-5px);
+}
+
+.speedx-post-thumbnail img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.speedx-post-content {
+    padding: 1.5rem;
+}
+
+.speedx-post-title {
+    margin: 0 0 1rem;
+    font-size: 1.25rem;
+    line-height: 1.4;
+}
+
+.speedx-post-title a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.speedx-post-excerpt {
+    color: #666;
+    margin-bottom: 1rem;
+}
+
+/* Author Box Block Styles */
+.speedx-author-box {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 2rem;
+    background: #f9f9f9;
+    border-radius: 8px;
+    margin: 2rem 0;
+}
+
+.speedx-author-align-center {
+    justify-content: center;
+    text-align: center;
+}
+
+.speedx-author-avatar img {
+    border-radius: 50%;
+}
+
+.speedx-author-name {
+    margin: 0 0 0.5rem;
+    font-size: 1.25rem;
+}
+
+.speedx-author-bio {
+    margin: 0 0 1rem;
+    color: #666;
+}
+
+/* Related Posts Block Styles */
+.speedx-related-posts {
+    margin: 3rem 0;
+}
+
+.speedx-related-title {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.speedx-related-grid {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+}
+
+.speedx-related-card {
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Social Share Block Styles */
+.speedx-social-share {
+    margin: 2rem 0;
+}
+
+.speedx-share-list {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    gap: 0.75rem;
+}
+
+.speedx-share-layout-horizontal .speedx-share-list {
+    flex-direction: row;
+}
+
+.speedx-share-layout-vertical .speedx-share-list {
+    flex-direction: column;
+}
+
+.speedx-share-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    background: #f0f0f0;
+    border-radius: 4px;
+    text-decoration: none;
+    color: #333;
+    transition: background 0.3s ease;
+}
+
+.speedx-share-link:hover {
+    background: #e0e0e0;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .speedx-post-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .speedx-author-box {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .speedx-related-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .speedx-share-layout-horizontal .speedx-share-list {
+        flex-wrap: wrap;
+    }
+}
