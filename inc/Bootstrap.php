@@ -81,6 +81,26 @@ class Bootstrap {
                 }
             }
         }
+        
+        // Builder module
+        $builder_class = '\\SpeedX\\Modules\\Builder\\Builder';
+        if ( class_exists( $builder_class ) ) {
+            $builder_instance = new $builder_class();
+            if ( method_exists( $builder_instance, 'init' ) ) {
+                $builder_instance->init();
+                self::$modules['Builder'] = $builder_instance;
+            }
+        }
+        
+        // Builder Renderer
+        $renderer_class = '\\SpeedX\\Modules\\Builder\\Renderer';
+        if ( class_exists( $renderer_class ) ) {
+            $renderer_instance = new $renderer_class();
+            if ( method_exists( $renderer_instance, 'init' ) ) {
+                $renderer_instance->init();
+                self::$modules['BuilderRenderer'] = $renderer_instance;
+            }
+        }
 
         /**
          * Filter the list of registered modules
