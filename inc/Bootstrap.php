@@ -162,6 +162,16 @@ class Bootstrap {
             }
         }
 
+        // Blog module
+        $blog_class = '\\SpeedX\\Modules\\Blog\\Blog';
+        if ( class_exists( $blog_class ) ) {
+            $blog_instance = new $blog_class();
+            if ( method_exists( $blog_instance, 'init' ) ) {
+                $blog_instance->init();
+                self::$modules['Blog'] = $blog_instance;
+            }
+        }
+
         /**
          * Filter the list of registered modules
          *
