@@ -1,0 +1,36 @@
+/* SpeedX Meta Boxes Admin Styles */
+
+.speedx-meta-container {
+    margin-top: 10px;
+}
+
+.speedx-meta-container .form-table th {
+    width: 200px;
+    font-weight: 600;
+    padding: 15px 10px 15px 0;
+}
+
+.speedx-meta-container .form-table td {
+    padding: 15px 0;
+}
+
+.speedx-meta-container select,
+.speedx-meta-container textarea {
+    width: 100%;
+    max-width: 400px;
+}
+
+.speedx-meta-container textarea {
+    font-family: monospace;
+    font-size: 13px;
+}
+
+.speedx-meta-container .description {
+    color: #666;
+    font-style: italic;
+    margin-top: 5px;
+}
+
+.speedx-meta-container input[type="checkbox"] {
+    margin-right: 8px;
+}
