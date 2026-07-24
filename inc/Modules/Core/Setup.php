@@ -33,6 +33,52 @@ class Setup {
         add_action( 'after_setup_theme', [ $this, 'theme_setup' ], 10 );
         add_action( 'init', [ $this, 'register_menus' ], 10 );
         add_action( 'init', [ $this, 'register_image_sizes' ], 10 );
+        add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_assets' ], 20 );
+    }
+
+    /**
+     * Enqueue theme assets (CSS & JS)
+     *
+     * @return void
+     */
+    public function enqueue_assets() {
+        // Neomorphic Design System CSS
+        wp_enqueue_style(
+            'speedx-neomorphic',
+            SPEEDX_DIR . '/assets/css/core/neomorphic.css',
+            [],
+            SPEEDX_VERSION
+        );
+
+        // Bootstrap Icons (Local fallback)
+        wp_enqueue_style(
+            'speedx-icons',
+            SPEEDX_DIR . '/assets/css/vendor/bootstrap-icons.css',
+            ['speedx-neomorphic'],
+            '1.11.3'
+        );
+
+        // jQuery 4 (Local version)
+        wp_deregister_script('jquery');
+        wp_register_script(
+            'jquery',
+            SPEEDX_DIR . '/assets/js/vendor/jquery-4.0.0.min.js',
+            [],
+            '4.0.0',
+            true
+        );
+        wp_enqueue_script('jquery');
+
+        // Theme Main JS (if exists)
+        if ( file_exists( SPEEDX_DIR . '/assets/js/main.js' ) ) {
+            wp_enqueue_script(
+                'speedx-main',
+                SPEEDX_DIR . '/assets/js/main.js',
+                ['jquery'],
+                SPEEDX_VERSION,
+                true
+            );
+        }
     }
 
     /**

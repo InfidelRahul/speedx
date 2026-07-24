@@ -2,7 +2,7 @@
 /**
  * Autoloader for SpeedX Theme
  *
- * Automatically loads classes based on the Neomorph namespace.
+ * Automatically loads classes based on the SpeedX namespace.
  * Classes are mapped to the inc/ directory.
  *
  * @package SpeedX
@@ -15,19 +15,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Autoload function for Neomorph namespace
+ * Autoload function for SpeedX namespace
  *
  * @param string $class The fully qualified class name.
  */
 spl_autoload_register(
     function ( $class ) {
-        // Only autoload classes in the Neomorph namespace
-        if ( strpos( $class, 'Neomorph\\' ) !== 0 ) {
+        // Only autoload classes in the SpeedX namespace
+        if ( strpos( $class, 'SpeedX\\' ) !== 0 ) {
             return;
         }
 
         // Remove the namespace prefix
-        $relative_class = substr( $class, strlen( 'Neomorph\\' ) );
+        $relative_class = substr( $class, strlen( 'SpeedX\\' ) );
 
         // Replace namespace separators with directory separators
         $file_path = str_replace( '\\', DIRECTORY_SEPARATOR, $relative_class );

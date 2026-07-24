@@ -29,12 +29,12 @@ SpeedX is a modern hybrid WordPress theme with neomorphic design, featuring drag
 |----------|----------------|
 | PHP Version | 8.1+ |
 | WordPress Standards | Latest |
-| Text Domain | neomorph |
-| Prefix (PHP) | neomorph_ |
-| Prefix (CSS) | .neo- |
-| Prefix (JS) | window.Neomorph |
-| Redux opt_name | neomorph_options |
-| REST Namespace | neomorph/v1 |
+| Text Domain | speedx |
+| Prefix (PHP) | speedx_ |
+| Prefix (CSS) | .sx- |
+| Prefix (JS) | window.SpeedX |
+| Redux opt_name | speedx_options |
+| REST Namespace | speedx/v1 |
 | Accessibility | WCAG 2.1 AA compliant |
 | RTL Support | ✅ |
 | Mobile-First | ✅ |

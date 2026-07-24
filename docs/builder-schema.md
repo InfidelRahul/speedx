@@ -162,7 +162,7 @@ function neomorph_render_logo($settings) {
 ### JavaScript Builder State
 
 ```javascript
-window.Neomorph.Builder = {
+window.SpeedX.Builder = {
     state: {
         currentLayout: 'header',
         rows: [],
@@ -196,9 +196,9 @@ window.Neomorph.Builder = {
 
 | Endpoint | Method | Description |
 |----------|--------|-------------|
-| `neomorph/v1/builder/save` | POST | Save builder layout |
-| `neomorph/v1/builder/get/{id}` | GET | Get builder layout |
-| `neomorph/v1/builder/preview` | POST | Get preview HTML |
+| `speedx/v1/builder/save` | POST | Save builder layout |
+| `speedx/v1/builder/get/{id}` | GET | Get builder layout |
+| `speedx/v1/builder/preview` | POST | Get preview HTML |
 
 ## Accessibility Requirements
 

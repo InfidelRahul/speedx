@@ -25,4 +25,4 @@ define( 'SPEEDX_INC_URI', SPEEDX_URI . '/inc' );
 require_once SPEEDX_INC_DIR . '/autoload.php';
 
 // Initialize the theme bootstrap
-\Neomorph\Bootstrap::init();
+\SpeedX\Bootstrap::init();

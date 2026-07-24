@@ -47,9 +47,9 @@
 - All input sanitized
 - Nonce verification for AJAX/REST
 - Permission callbacks for REST API
-- Text domain "neomorph" for translations
-- Consistent prefixing (neomorph_, neo-, Neomorph)
-- PHP namespace Neomorph for classes
+- Text domain "speedx" for translations
+- Consistent prefixing (speedx_, sx-, SpeedX)
+- PHP namespace SpeedX for classes
 - Local vendor assets (no CDN)
 - No external CSS frameworks
 - No Tailwind, Bootstrap CSS/JS

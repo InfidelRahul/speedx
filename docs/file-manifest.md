@@ -45,7 +45,7 @@
 |-----------|-------|---------|
 | assets/css/ | main.css | Main stylesheet |
 | assets/css/ | dark-mode.css | Dark mode styles |
-| assets/css/ | neomorphic.css | Neomorphic design tokens |
+| assets/css/ | neomorphic.css | Neomorphic design tokens (SpeedX design system) |
 | assets/vendor/bootstrap-icons/ | bootstrap-icons.css | Bootstrap Icons |
 
 ### JavaScript

@@ -1,0 +1,492 @@
+/**
+ * SpeedX Theme - Neomorphic Design System & Core Variables
+ * 
+ * This file contains the CSS Custom Properties (Variables) for the Neomorphic design system,
+ * typography, colors, spacing, and utility classes.
+ * 
+ * @package SpeedX
+ * @since 1.0.0
+ */
+
+/* ==========================================================================
+   CSS Custom Properties (Root Variables)
+   ========================================================================== */
+
+:root {
+    /* --- Colors: Primary Palette --- */
+    --sx-color-primary: #3b82f6;
+    --sx-color-primary-hover: #2563eb;
+    --sx-color-primary-light: #eff6ff;
+    
+    /* --- Colors: Secondary Palette --- */
+    --sx-color-secondary: #64748b;
+    --sx-color-secondary-hover: #475569;
+    
+    /* --- Colors: Semantic States --- */
+    --sx-color-success: #10b981;
+    --sx-color-warning: #f59e0b;
+    --sx-color-error: #ef4444;
+    --sx-color-info: #3b82f6;
+    
+    /* --- Colors: Neutral Grays (Light Mode Base) --- */
+    --sx-gray-50: #f9fafb;
+    --sx-gray-100: #f3f4f6;
+    --sx-gray-200: #e5e7eb;
+    --sx-gray-300: #d1d5db;
+    --sx-gray-400: #9ca3af;
+    --sx-gray-500: #6b7280;
+    --sx-gray-600: #4b5563;
+    --sx-gray-700: #374151;
+    --sx-gray-800: #1f2937;
+    --sx-gray-900: #111827;
+    
+    /* --- Backgrounds & Surfaces (Light Mode) --- */
+    --sx-bg-body: #f3f4f6;
+    --sx-bg-surface: #f3f4f6; /* Neomorphic base matches body */
+    --sx-bg-card: #f3f4f6;
+    --sx-bg-input: #e5e7eb;
+    --sx-bg-overlay: rgba(0, 0, 0, 0.5);
+    
+    /* --- Text Colors (Light Mode) --- */
+    --sx-text-main: #1f2937;
+    --sx-text-muted: #6b7280;
+    --sx-text-inverse: #ffffff;
+    --sx-text-link: #3b82f6;
+    --sx-text-link-hover: #2563eb;
+    
+    /* --- Borders --- */
+    --sx-border-color: #e5e7eb;
+    --sx-border-radius-sm: 4px;
+    --sx-border-radius-md: 8px;
+    --sx-border-radius-lg: 12px;
+    --sx-border-radius-xl: 16px;
+    --sx-border-radius-full: 9999px;
+    
+    /* --- Shadows: Neomorphic System (Light Mode) --- */
+    /* Light source: Top-Left */
+    --sx-shadow-light-x: -6px;
+    --sx-shadow-light-y: -6px;
+    --sx-shadow-dark-x: 6px;
+    --sx-shadow-dark-y: 6px;
+    --sx-shadow-blur: 12px;
+    
+    --sx-color-shadow-light: rgba(255, 255, 255, 0.8);
+    --sx-color-shadow-dark: rgba(163, 163, 163, 0.4);
+    
+    --sx-shadow-flat: 
+        var(--sx-shadow-light-x) var(--sx-shadow-light-y) var(--sx-shadow-blur) var(--sx-color-shadow-light),
+        var(--sx-shadow-dark-x) var(--sx-shadow-dark-y) var(--sx-shadow-blur) var(--sx-color-shadow-dark);
+        
+    --sx-shadow-pressed: 
+        inset var(--sx-shadow-light-x) var(--sx-shadow-light-y) var(--sx-shadow-blur) var(--sx-color-shadow-dark),
+        inset var(--sx-shadow-dark-x) var(--sx-shadow-dark-y) var(--sx-shadow-blur) var(--sx-color-shadow-light);
+        
+    --sx-shadow-hover: 
+        -8px -8px 16px var(--sx-color-shadow-light),
+        8px 8px 16px var(--sx-color-shadow-dark);
+        
+    --sx-shadow-floating: 
+        0 10px 25px -5px rgba(0, 0, 0, 0.1),
+        0 8px 10px -6px rgba(0, 0, 0, 0.1);
+
+    /* --- Typography --- */
+    --sx-font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --sx-font-family-heading: 'Poppins', var(--sx-font-family-base);
+    --sx-font-family-mono: 'Fira Code', monospace;
+    
+    --sx-font-size-xs: 0.75rem;   /* 12px */
+    --sx-font-size-sm: 0.875rem;  /* 14px */
+    --sx-font-size-base: 1rem;    /* 16px */
+    --sx-font-size-lg: 1.125rem;  /* 18px */
+    --sx-font-size-xl: 1.25rem;   /* 20px */
+    --sx-font-size-2xl: 1.5rem;   /* 24px */
+    --sx-font-size-3xl: 1.875rem; /* 30px */
+    --sx-font-size-4xl: 2.25rem;  /* 36px */
+    
+    --sx-line-height-tight: 1.25;
+    --sx-line-height-normal: 1.5;
+    --sx-line-height-relaxed: 1.75;
+    
+    --sx-font-weight-normal: 400;
+    --sx-font-weight-medium: 500;
+    --sx-font-weight-semibold: 600;
+    --sx-font-weight-bold: 700;
+    
+    /* --- Spacing Scale --- */
+    --sx-space-1: 0.25rem;
+    --sx-space-2: 0.5rem;
+    --sx-space-3: 0.75rem;
+    --sx-space-4: 1rem;
+    --sx-space-5: 1.25rem;
+    --sx-space-6: 1.5rem;
+    --sx-space-8: 2rem;
+    --sx-space-10: 2.5rem;
+    --sx-space-12: 3rem;
+    --sx-space-16: 4rem;
+    
+    /* --- Transitions --- */
+    --sx-transition-fast: 150ms ease-in-out;
+    --sx-transition-base: 300ms ease-in-out;
+    --sx-transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================================================
+   Dark Mode Overrides
+   ========================================================================== */
+
+[data-theme="dark"], .dark-mode {
+    /* --- Backgrounds & Surfaces (Dark Mode) --- */
+    --sx-bg-body: #111827;
+    --sx-bg-surface: #111827;
+    --sx-bg-card: #1f2937;
+    --sx-bg-input: #374151;
+    
+    /* --- Text Colors (Dark Mode) --- */
+    --sx-text-main: #f9fafb;
+    --sx-text-muted: #9ca3af;
+    --sx-text-inverse: #111827;
+    --sx-text-link: #60a5fa;
+    --sx-text-link-hover: #93c5fd;
+    
+    /* --- Borders (Dark Mode) --- */
+    --sx-border-color: #374151;
+    
+    /* --- Shadows: Neomorphic System (Dark Mode) --- */
+    /* In dark mode, shadows are often subtler or inverted slightly for glow effect */
+    --sx-color-shadow-light: rgba(60, 60, 60, 0.5); /* Darker highlight */
+    --sx-color-shadow-dark: rgba(0, 0, 0, 0.6);     /* Deep shadow */
+    
+    /* Adjusting blur for dark mode depth */
+    --sx-shadow-flat: 
+        var(--sx-shadow-light-x) var(--sx-shadow-light-y) var(--sx-shadow-blur) var(--sx-color-shadow-light),
+        var(--sx-shadow-dark-x) var(--sx-shadow-dark-y) var(--sx-shadow-blur) var(--sx-color-shadow-dark);
+        
+    --sx-shadow-pressed: 
+        inset var(--sx-shadow-light-x) var(--sx-shadow-light-y) var(--sx-shadow-blur) var(--sx-color-shadow-dark),
+        inset var(--sx-shadow-dark-x) var(--sx-shadow-dark-y) var(--sx-shadow-blur) var(--sx-color-shadow-light);
+}
+
+/* ==========================================================================
+   Base Reset & Typography
+   ========================================================================== */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--sx-font-family-base);
+    font-size: var(--sx-font-size-base);
+    line-height: var(--sx-line-height-normal);
+    color: var(--sx-text-main);
+    background-color: var(--sx-bg-body);
+    margin: 0;
+    padding: 0;
+    transition: background-color var(--sx-transition-base), color var(--sx-transition-base);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--sx-font-family-heading);
+    font-weight: var(--sx-font-weight-bold);
+    line-height: var(--sx-line-height-tight);
+    margin-top: 0;
+    color: var(--sx-text-main);
+}
+
+h1 { font-size: var(--sx-font-size-4xl); }
+h2 { font-size: var(--sx-font-size-3xl); }
+h3 { font-size: var(--sx-font-size-2xl); }
+h4 { font-size: var(--sx-font-size-xl); }
+h5 { font-size: var(--sx-font-size-lg); }
+h6 { font-size: var(--sx-font-size-base); }
+
+p {
+    margin-top: 0;
+    margin-bottom: var(--sx-space-6);
+}
+
+a {
+    color: var(--sx-text-link);
+    text-decoration: none;
+    transition: color var(--sx-transition-fast);
+}
+
+a:hover {
+    color: var(--sx-text-link-hover);
+    text-decoration: underline;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ==========================================================================
+   Neomorphic Utility Classes
+   ========================================================================== */
+
+/* Flat Surface (Card, Container) */
+.sx-neo-flat {
+    background: var(--sx-bg-surface);
+    border-radius: var(--sx-border-radius-lg);
+    box-shadow: var(--sx-shadow-flat);
+    border: 1px solid rgba(255,255,255,0.05); /* Subtle edge for definition */
+}
+
+/* Pressed Surface (Active buttons, Inputs) */
+.sx-neo-pressed {
+    background: var(--sx-bg-surface);
+    border-radius: var(--sx-border-radius-lg);
+    box-shadow: var(--sx-shadow-pressed);
+    border: none;
+}
+
+/* Hoverable Element */
+.sx-neo-hover {
+    background: var(--sx-bg-surface);
+    border-radius: var(--sx-border-radius-lg);
+    box-shadow: var(--sx-shadow-flat);
+    transition: box-shadow var(--sx-transition-base), transform var(--sx-transition-fast);
+    cursor: pointer;
+}
+
+.sx-neo-hover:hover {
+    box-shadow: var(--sx-shadow-hover);
+    transform: translateY(-2px);
+    text-decoration: none;
+}
+
+.sx-neo-hover:active {
+    box-shadow: var(--sx-shadow-pressed);
+    transform: translateY(0);
+}
+
+/* Floating Element (Modals, Dropdowns) */
+.sx-neo-float {
+    background: var(--sx-bg-card);
+    border-radius: var(--sx-border-radius-xl);
+    box-shadow: var(--sx-shadow-floating);
+    border: 1px solid var(--sx-border-color);
+}
+
+/* ==========================================================================
+   Component: Buttons
+   ========================================================================== */
+
+.sx-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--sx-space-3) var(--sx-space-6);
+    font-family: var(--sx-font-family-base);
+    font-size: var(--sx-font-size-sm);
+    font-weight: var(--sx-font-weight-medium);
+    line-height: 1;
+    border-radius: var(--sx-border-radius-full);
+    cursor: pointer;
+    transition: all var(--sx-transition-fast);
+    border: none;
+    outline: none;
+}
+
+.sx-btn-primary {
+    background: var(--sx-color-primary);
+    color: #fff;
+    box-shadow: 4px 4px 8px rgba(59, 130, 246, 0.3), -4px -4px 8px rgba(255, 255, 255, 0.5);
+}
+
+.sx-btn-primary:hover {
+    background: var(--sx-color-primary-hover);
+    transform: translateY(-1px);
+    text-decoration: none;
+    color: #fff;
+}
+
+.sx-btn-secondary {
+    background: var(--sx-bg-surface);
+    color: var(--sx-text-main);
+    box-shadow: var(--sx-shadow-flat);
+}
+
+.sx-btn-secondary:hover {
+    color: var(--sx-color-primary);
+    transform: translateY(-1px);
+    text-decoration: none;
+}
+
+.sx-btn-icon {
+    padding: var(--sx-space-3);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+}
+
+/* ==========================================================================
+   Component: Forms
+   ========================================================================== */
+
+.sx-form-group {
+    margin-bottom: var(--sx-space-6);
+}
+
+.sx-form-label {
+    display: block;
+    margin-bottom: var(--sx-space-2);
+    font-weight: var(--sx-font-weight-medium);
+    color: var(--sx-text-main);
+    font-size: var(--sx-font-size-sm);
+}
+
+.sx-form-input,
+.sx-form-textarea,
+.sx-form-select {
+    width: 100%;
+    padding: var(--sx-space-4);
+    font-family: var(--sx-font-family-base);
+    font-size: var(--sx-font-size-base);
+    color: var(--sx-text-main);
+    background: var(--sx-bg-input);
+    border: 1px solid transparent;
+    border-radius: var(--sx-border-radius-md);
+    box-shadow: var(--sx-shadow-pressed);
+    transition: all var(--sx-transition-fast);
+}
+
+.sx-form-input:focus,
+.sx-form-textarea:focus,
+.sx-form-select:focus {
+    outline: none;
+    background: var(--sx-bg-surface);
+    box-shadow: var(--sx-shadow-flat);
+    border-color: var(--sx-color-primary);
+}
+
+.sx-form-textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+/* ==========================================================================
+   Component: Cards
+   ========================================================================== */
+
+.sx-card {
+    background: var(--sx-bg-card);
+    border-radius: var(--sx-border-radius-lg);
+    box-shadow: var(--sx-shadow-flat);
+    padding: var(--sx-space-6);
+    transition: transform var(--sx-transition-fast), box-shadow var(--sx-transition-fast);
+    overflow: hidden;
+}
+
+.sx-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--sx-shadow-hover);
+}
+
+.sx-card-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: var(--sx-border-radius-md);
+    margin-bottom: var(--sx-space-4);
+}
+
+.sx-card-title {
+    font-size: var(--sx-font-size-xl);
+    font-weight: var(--sx-font-weight-bold);
+    margin-bottom: var(--sx-space-2);
+    color: var(--sx-text-main);
+}
+
+.sx-card-excerpt {
+    color: var(--sx-text-muted);
+    font-size: var(--sx-font-size-sm);
+    line-height: var(--sx-line-height-relaxed);
+}
+
+/* ==========================================================================
+   Layout Utilities
+   ========================================================================== */
+
+.sx-container {
+    width: 100%;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--sx-space-4);
+    padding-right: var(--sx-space-4);
+}
+
+.sx-grid {
+    display: grid;
+    gap: var(--sx-space-6);
+}
+
+.sx-grid-2 { grid-template-columns: repeat(2, 1fr); }
+.sx-grid-3 { grid-template-columns: repeat(3, 1fr); }
+.sx-grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+@media (max-width: 768px) {
+    .sx-grid-2, .sx-grid-3, .sx-grid-4 {
+        grid-template-columns: 1fr;
+    }
+}
+
+.sx-flex {
+    display: flex;
+}
+
+.sx-flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sx-flex-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.sx-gap-2 { gap: var(--sx-space-2); }
+.sx-gap-4 { gap: var(--sx-space-4); }
+.sx-gap-6 { gap: var(--sx-space-6); }
+
+/* ==========================================================================
+   Accessibility: Focus States
+   ========================================================================== */
+
+:focus-visible {
+    outline: 2px solid var(--sx-color-primary);
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--sx-color-primary);
+    outline-offset: 2px;
+}
+
+/* Skip Link */
+.sx-skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--sx-color-primary);
+    color: white;
+    padding: var(--sx-space-2) var(--sx-space-4);
+    z-index: 9999;
+    transition: top 0.3s;
+}
+
+.sx-skip-link:focus {
+    top: 0;
+}

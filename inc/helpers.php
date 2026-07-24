@@ -2,7 +2,7 @@
 /**
  * Helper Functions for SpeedX Theme
  *
- * Provides the neomorph() container accessor and basic helper functions.
+ * Provides the speedx() container accessor and basic helper functions.
  *
  * @package SpeedX
  * @since 1.0.0
@@ -14,21 +14,21 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Get the Neomorph container instance or call helper methods
+ * Get the SpeedX container instance or call helper methods
  *
  * Usage:
- * - neomorph() - Returns the container instance
- * - neomorph('helper_method', $arg1, $arg2) - Calls a helper method
+ * - speedx() - Returns the container instance
+ * - speedx('helper_method', $arg1, $arg2) - Calls a helper method
  *
  * @param string|null $method Optional method to call on the container.
  * @param mixed ...$args      Optional arguments to pass to the method.
  * @return mixed The container instance or method result
  */
-function neomorph( $method = null, ...$args ) {
+function speedx( $method = null, ...$args ) {
     static $container = null;
 
     if ( null === $container ) {
-        $container = new \Neomorph\Container();
+        $container = new \SpeedX\Container();
     }
 
     if ( null === $method ) {
