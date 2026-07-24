@@ -1,0 +1,145 @@
+/**
+ * Analytics Placeholder Styles
+ * 
+ * Styles for content blocked by privacy consent.
+ */
+
+/* Consent Banner */
+.speedx-consent-banner {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border-top: 1px solid #e5e7eb;
+    box-shadow: 0 -4px 6px -1px rgba(0, 0, 0, 0.1);
+    padding: 1.5rem;
+    z-index: 9999;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.speedx-consent-content {
+    flex: 1;
+    min-width: 300px;
+}
+
+.speedx-consent-content p {
+    margin: 0 0 0.5rem 0;
+    color: #374151;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.speedx-consent-content a {
+    color: #3b82f6;
+    text-decoration: underline;
+    font-size: 0.875rem;
+}
+
+.speedx-consent-content a:hover {
+    text-decoration: none;
+}
+
+.speedx-consent-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-shrink: 0;
+}
+
+.speedx-consent-actions .button {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+}
+
+.speedx-consent-actions .button-primary {
+    background: #3b82f6;
+    color: #ffffff;
+}
+
+.speedx-consent-actions .button-primary:hover {
+    background: #2563eb;
+}
+
+.speedx-consent-actions .button-secondary {
+    background: #f3f4f6;
+    color: #374151;
+}
+
+.speedx-consent-actions .button-secondary:hover {
+    background: #e5e7eb;
+}
+
+/* Privacy Placeholder for Blocked Content */
+.speedx-privacy-placeholder {
+    position: relative;
+    background: #f9fafb;
+    border: 1px dashed #d1d5db;
+    border-radius: 0.5rem;
+    padding: 2rem;
+    text-align: center;
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.speedx-privacy-placeholder-icon {
+    font-size: 2rem;
+    color: #9ca3af;
+    margin-bottom: 1rem;
+}
+
+.speedx-privacy-placeholder-text {
+    color: #6b7280;
+    font-size: 0.875rem;
+    margin: 0;
+}
+
+.speedx-privacy-placeholder button {
+    margin-top: 1rem;
+    padding: 0.5rem 1rem;
+    background: #3b82f6;
+    color: #ffffff;
+    border: none;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    font-size: 0.875rem;
+    transition: background 0.2s ease;
+}
+
+.speedx-privacy-placeholder button:hover {
+    background: #2563eb;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .speedx-consent-banner {
+        flex-direction: column;
+        padding: 1rem;
+    }
+
+    .speedx-consent-content {
+        width: 100%;
+        min-width: auto;
+    }
+
+    .speedx-consent-actions {
+        width: 100%;
+        justify-content: stretch;
+    }
+
+    .speedx-consent-actions .button {
+        flex: 1;
+        text-align: center;
+    }
+}
