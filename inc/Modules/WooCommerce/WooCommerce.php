@@ -184,4 +184,24 @@ class WooCommerce {
 
         wp_send_json_success( [ 'html' => $html ] );
     }
+
+    /**
+     * Render WooCommerce content area.
+     * Used by woocommerce.php template to maintain DRY principle.
+     *
+     * @since 1.0.0
+     */
+    public static function render_content(): void {
+        if ( ! function_exists( 'woocommerce_content' ) ) {
+            // Fallback if WooCommerce is not active
+            while ( have_posts() ) :
+                the_post();
+                the_content();
+            endwhile;
+            return;
+        }
+
+        // Output standard WooCommerce content
+        woocommerce_content();
+    }
 }
