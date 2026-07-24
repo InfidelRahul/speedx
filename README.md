@@ -9,7 +9,7 @@ SpeedX is a modern WordPress theme built with performance, accessibility, and fl
 ## Features
 
 - **Modular Architecture**: Each feature is implemented as a separate module with a `register()` method
-- **Namespace Autoloading**: PSR-4 autoloading with the `Neomorph` namespace
+- **Namespace Autoloading**: PSR-4 autoloading with the `SpeedX` namespace
 - **Hybrid Theme Support**: Full support for both classic and block editor workflows
 - **Accessibility Ready**: Built with WCAG 2.1 guidelines in mind
 - **Performance Optimized**: Minimal dependencies and optimized code structure
@@ -70,7 +70,7 @@ See the `/docs/` directory for detailed documentation:
 Each feature in SpeedX is implemented as a class with a `register()` method:
 
 ```php
-namespace Neomorph\Modules\Core;
+namespace SpeedX\Modules\Core;
 
 class MyModule {
     public function register() {
@@ -81,14 +81,14 @@ class MyModule {
 
 ### Helper Functions
 
-Use the `neomorph()` helper to access theme services:
+Use the `speedx()` helper to access theme services:
 
 ```php
 // Get container instance
-$container = neomorph();
+$container = speedx();
 
 // Call helper method
-$result = neomorph('helper_method', $arg1, $arg2);
+$result = speedx('helper_method', $arg1, $arg2);
 ```
 
 ## License

@@ -111,7 +111,7 @@ In addition to post fields, pages have:
 ### Edit Trigger
 
 ```javascript
-window.Neomorph.FrontendEdit = {
+window.SpeedX.FrontendEdit = {
     init() {
         this.bindEvents();
     },
@@ -138,7 +138,7 @@ window.Neomorph.FrontendEdit = {
     
     canEdit(element) {
         const postId = element.dataset.postId;
-        return window.Neomorph.userCanEdit && postId;
+        return window.SpeedX.userCanEdit && postId;
     },
     
     startEditing(element) {
@@ -169,14 +169,14 @@ window.Neomorph.FrontendEdit = {
         const field = editor.targetElm.dataset.field;
         const postId = editor.targetElm.dataset.postId;
         
-        fetch(window.Neomorph.ajaxUrl, {
+        fetch(window.SpeedX.ajaxUrl, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
-                'X-WP-Nonce': window.Neomorph.nonce
+                'X-WP-Nonce': window.SpeedX.nonce
             },
             body: JSON.stringify({
-                action: 'neomorph_ajax_edit_update',
+                action: 'speedx_ajax_edit_update',
                 post_id: postId,
                 field: field,
                 value: content

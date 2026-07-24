@@ -1,0 +1,194 @@
+/**
+ * SpeedX Theme - Builder Admin Styles
+ * 
+ * Styles for Header/Footer Builder drag-and-drop interface
+ * 
+ * @package SpeedX
+ * @since 1.0.0
+ */
+
+/* Builder Container */
+.speedx-builder-container {
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    border-radius: 4px;
+    padding: 20px;
+    margin: 20px 0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.speedx-builder-header {
+    border-bottom: 2px solid #f0f0f1;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.speedx-builder-header h3 {
+    margin: 0 0 5px 0;
+    font-size: 18px;
+    color: #1d2327;
+}
+
+.speedx-builder-header .description {
+    margin: 0;
+    color: #646970;
+    font-size: 13px;
+}
+
+/* Builder Area */
+.speedx-builder-area {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.speedx-builder-panel {
+    flex: 1;
+    background: #f6f7f7;
+    border: 1px solid #dcdcde;
+    border-radius: 4px;
+    padding: 15px;
+}
+
+.speedx-builder-panel h4 {
+    margin: 0 0 15px 0;
+    font-size: 14px;
+    color: #1d2327;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Elements List */
+.speedx-elements-list {
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.speedx-elements-list.connected {
+    background: #fff;
+    border: 2px dashed #c3c4c7;
+    border-radius: 4px;
+    padding: 10px;
+}
+
+/* Element Item */
+.speedx-element {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 15px;
+    background: #fff;
+    border: 1px solid #dcdcde;
+    border-radius: 4px;
+    cursor: move;
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+.speedx-element:hover {
+    border-color: #2271b1;
+    box-shadow: 0 2px 5px rgba(34, 113, 177, 0.1);
+}
+
+.speedx-element.ui-sortable-helper {
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    transform: rotate(2deg);
+}
+
+.speedx-element i.bi {
+    font-size: 18px;
+    color: #2271b1;
+}
+
+.speedx-element span {
+    flex: 1;
+    font-size: 14px;
+    color: #1d2327;
+}
+
+.speedx-element.active {
+    background: #f0f6fc;
+    border-color: #2271b1;
+}
+
+/* Remove Button */
+.remove-element {
+    background: none;
+    border: none;
+    color: #b32d2e;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 3px;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+}
+
+.remove-element:hover {
+    opacity: 1;
+    background: #f0f0f1;
+}
+
+.remove-element i {
+    font-size: 16px;
+}
+
+/* Actions Bar */
+.speedx-builder-actions {
+    border-top: 2px solid #f0f0f1;
+    padding-top: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.speedx-builder-actions .spinner {
+    float: none;
+    margin: 0;
+}
+
+.save-message {
+    font-size: 13px;
+    color: #00a32a;
+    display: none;
+}
+
+.save-message.error {
+    color: #b32d2e;
+}
+
+.save-message.success {
+    color: #00a32a;
+}
+
+/* Responsive */
+@media (max-width: 782px) {
+    .speedx-builder-area {
+        flex-direction: column;
+    }
+    
+    .speedx-elements-list {
+        min-height: 100px;
+    }
+}
+
+/* Neomorphic Preview in Admin */
+.speedx-neo-preview {
+    background: #f3f4f6;
+    border-radius: 12px;
+    box-shadow: 
+        -6px -6px 12px rgba(255, 255, 255, 0.8),
+        6px 6px 12px rgba(163, 163, 163, 0.4);
+    padding: 15px;
+    margin-top: 15px;
+}
+
+/* Drag Placeholder */
+.ui-sortable-placeholder {
+    height: 50px;
+    background: #f0f6fc;
+    border: 2px dashed #2271b1;
+    border-radius: 4px;
+    visibility: visible !important;
+}

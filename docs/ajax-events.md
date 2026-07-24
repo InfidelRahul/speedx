@@ -264,9 +264,9 @@ add_action('wp_ajax_nopriv_neomorph_ajax_pagination', 'neomorph_handle_ajax_acti
 ## JavaScript Helper
 
 ```javascript
-window.Neomorph.AJAX = {
-    url: neomorphData.ajaxUrl,
-    nonce: neomorphData.nonce,
+window.SpeedX.AJAX = {
+    url: speedxData.ajaxUrl,
+    nonce: speedxData.nonce,
     
     request(action, data) {
         return jQuery.ajax({
@@ -274,7 +274,7 @@ window.Neomorph.AJAX = {
             type: 'POST',
             data: {
                 action: action,
-                neomorph_nonce: this.nonce,
+                speedx_nonce: this.nonce,
                 ...data
             },
             dataType: 'json'
@@ -282,7 +282,7 @@ window.Neomorph.AJAX = {
     },
     
     loadMorePosts(page, container) {
-        this.request('neomorph_ajax_load_more', { page })
+        this.request('speedx_ajax_load_more', { page })
             .done(response => {
                 if (response.success) {
                     container.append(response.data.html);
@@ -292,7 +292,7 @@ window.Neomorph.AJAX = {
     
     submitForm(formElement) {
         const formData = new FormData(formElement);
-        return this.request('neomorph_ajax_form_submit', formData);
+        return this.request('speedx_ajax_form_submit', formData);
     }
 };
 ```

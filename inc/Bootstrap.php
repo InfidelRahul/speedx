@@ -69,6 +69,7 @@ class Bootstrap {
             'DarkMode',
             'Typography',
             'Colors',
+            'DynamicCSS',
         ];
 
         foreach ( $core_modules as $module_name ) {
@@ -99,6 +100,16 @@ class Bootstrap {
             if ( method_exists( $renderer_instance, 'init' ) ) {
                 $renderer_instance->init();
                 self::$modules['BuilderRenderer'] = $renderer_instance;
+            }
+        }
+        
+        // Header Builder Admin UI
+        $header_builder_admin_class = '\\SpeedX\\Modules\\Builder\\Admin\\HeaderBuilderAdmin';
+        if ( class_exists( $header_builder_admin_class ) ) {
+            $header_builder_admin_instance = new $header_builder_admin_class();
+            if ( method_exists( $header_builder_admin_instance, 'init' ) ) {
+                $header_builder_admin_instance->init();
+                self::$modules['HeaderBuilderAdmin'] = $header_builder_admin_instance;
             }
         }
         
