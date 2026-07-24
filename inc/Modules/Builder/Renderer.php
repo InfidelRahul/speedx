@@ -22,6 +22,26 @@ class Renderer {
         add_action( 'speedx_render_header', [ $this, 'render_header' ] );
         add_action( 'speedx_render_footer', [ $this, 'render_footer' ] );
     }
+
+    /**
+     * Render a builder location (header, footer, etc.)
+     * Static method for DRY usage in template files.
+     *
+     * @param string $location Location to render (header, footer).
+     * @since 1.0.0
+     */
+    public static function render_location( string $location ): void {
+        $renderer = new self();
+
+        if ( 'header' === $location ) {
+            $renderer->render_header();
+        } elseif ( 'footer' === $location ) {
+            $renderer->render_footer();
+        } else {
+            // Allow extensibility for other locations
+            do_action( 'speedx_render_' . $location );
+        }
+    }
     
     /**
      * Render header based on builder layout

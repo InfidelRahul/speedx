@@ -114,4 +114,31 @@ class Blog {
 
 		return new Layouts\Grid();
 	}
+
+	/**
+	 * Render the single post template.
+	 *
+	 * @since 1.0.0
+	 */
+	public static function render_single(): void {
+		while ( have_posts() ) :
+			the_post();
+			get_template_part( 'template-parts/content/content', 'single' );
+		endwhile;
+
+		// Output comments if enabled
+		if ( comments_open() || get_comments_number() ) :
+			comments_template();
+		endif;
+	}
+
+	/**
+	 * Render the archive/blog index template.
+	 *
+	 * @since 1.0.0
+	 */
+	public static function render_archive(): void {
+		$renderer = self::get_renderer();
+		$renderer->render();
+	}
 }

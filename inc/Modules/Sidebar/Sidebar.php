@@ -157,4 +157,40 @@ class Sidebar {
 
 		return $classes;
 	}
+
+	/**
+	 * Render the sidebar based on context.
+	 * Uses DRY principle by centralizing sidebar rendering logic.
+	 *
+	 * @since 1.0.0
+	 */
+	public static function render(): void {
+		$context = 'blog';
+
+		if ( is_singular( 'post' ) ) {
+			$context = 'single';
+		} elseif ( is_page() ) {
+			$context = 'page';
+		} elseif ( function_exists( 'is_woocommerce' ) && is_woocommerce() ) {
+			$context = 'shop';
+		}
+
+		$layout = apply_filters( 'speedx_sidebar_layout', 'no-sidebar', $context );
+
+		if ( 'no-sidebar' === $layout ) {
+			return;
+		}
+
+		$sidebar_id = 'sidebar-primary';
+
+		if ( 'shop' === $context ) {
+			$sidebar_id = 'sidebar-shop';
+		} elseif ( 'blog' === $context && in_array( $layout, array( 'both-sidebars' ), true ) ) {
+			$sidebar_id = 'sidebar-secondary';
+		}
+
+		if ( is_active_sidebar( $sidebar_id ) ) {
+			dynamic_sidebar( $sidebar_id );
+		}
+	}
 }

@@ -110,4 +110,22 @@ class MetaBox {
         wp_enqueue_style('speedx-meta-boxes', get_template_directory_uri() . '/assets/css/meta-boxes.css', [], '1.0.0');
         wp_enqueue_script('speedx-meta-boxes', get_template_directory_uri() . '/assets/js/meta-boxes.js', ['jquery'], '1.0.0', true);
     }
+
+    /**
+     * Get layout from post meta.
+     * Used by page.php to determine which template part to load.
+     *
+     * @param int $post_id Post ID.
+     * @return string|null Layout slug or null if default.
+     * @since 1.0.0
+     */
+    public static function get_layout( int $post_id ): ?string {
+        $layout = get_post_meta( $post_id, '_speedx_layout', true );
+
+        if ( empty( $layout ) || 'default' === $layout ) {
+            return null;
+        }
+
+        return sanitize_key( $layout );
+    }
 }
