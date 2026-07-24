@@ -1,0 +1,180 @@
+/* SpeedX Authentication Forms Styles */
+
+.speedx-auth-form {
+    max-width: 450px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: var(--speedx-background-alt, #f9f9f9);
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.speedx-auth-form .form-group {
+    margin-bottom: 1.5rem;
+}
+
+.speedx-auth-form label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--speedx-text-color, #333);
+}
+
+.speedx-auth-form input[type="text"],
+.speedx-auth-form input[type="email"],
+.speedx-auth-form input[type="password"],
+.speedx-auth-form textarea,
+.speedx-auth-form select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--speedx-border-color, #ddd);
+    border-radius: 4px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.speedx-auth-form input:focus,
+.speedx-auth-form textarea:focus,
+.speedx-auth-form select:focus {
+    outline: none;
+    border-color: var(--speedx-primary-color, #3b82f6);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.speedx-auth-form .form-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.speedx-auth-form .form-checkbox input[type="checkbox"] {
+    width: auto;
+    margin: 0;
+}
+
+.speedx-auth-form .form-checkbox label {
+    margin: 0;
+    font-weight: 400;
+    font-size: 0.9rem;
+}
+
+.speedx-auth-form .button-primary,
+.speedx-auth-form .button-secondary {
+    display: inline-block;
+    width: 100%;
+    padding: 0.875rem;
+    background: var(--speedx-primary-color, #3b82f6);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    text-align: center;
+}
+
+.speedx-auth-form .button-primary:hover,
+.speedx-auth-form .button-secondary:hover {
+    background: var(--speedx-primary-dark, #2563eb);
+}
+
+.speedx-auth-form .button-secondary {
+    background: var(--speedx-secondary-color, #6b7280);
+}
+
+.speedx-auth-form .button-secondary:hover {
+    background: var(--speedx-secondary-dark, #4b5563);
+}
+
+.speedx-auth-form .form-footer {
+    margin-top: 1.5rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--speedx-text-light, #666);
+}
+
+.speedx-auth-form .form-footer a {
+    color: var(--speedx-primary-color, #3b82f6);
+    text-decoration: none;
+}
+
+.speedx-auth-form .form-footer a:hover {
+    text-decoration: underline;
+}
+
+.speedx-auth-form .form-messages {
+    margin-top: 1rem;
+    padding: 1rem;
+    border-radius: 4px;
+    display: none;
+}
+
+.speedx-auth-form .form-messages.success {
+    display: block;
+    background: #d1fae5;
+    color: #065f46;
+    border: 1px solid #34d399;
+}
+
+.speedx-auth-form .form-messages.error {
+    display: block;
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #f87171;
+}
+
+.speedx-auth-form .required {
+    color: #ef4444;
+}
+
+/* Profile Editor Specific */
+.profile-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--speedx-border-color, #ddd);
+}
+
+.profile-header .avatar-section img {
+    border-radius: 50%;
+    border: 3px solid var(--speedx-primary-color, #3b82f6);
+}
+
+.profile-header .avatar-edit-link {
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+}
+
+.profile-header h3 {
+    margin-top: 1rem;
+    font-size: 1.5rem;
+    color: var(--speedx-text-color, #333);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .speedx-auth-form {
+        margin: 1rem;
+        padding: 1.5rem;
+    }
+}
+
+/* Dark Mode Support */
+body.dark-mode .speedx-auth-form {
+    background: var(--speedx-dark-bg, #1f2937);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .speedx-auth-form label,
+body.dark-mode .speedx-auth-form h3 {
+    color: var(--speedx-dark-text, #f3f4f6);
+}
+
+body.dark-mode .speedx-auth-form input,
+body.dark-mode .speedx-auth-form textarea,
+body.dark-mode .speedx-auth-form select {
+    background: var(--speedx-dark-input-bg, #374151);
+    border-color: var(--speedx-dark-border, #4b5563);
+    color: var(--speedx-dark-text, #f3f4f6);
+}
