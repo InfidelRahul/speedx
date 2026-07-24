@@ -232,6 +232,24 @@ class Bootstrap {
             }
         }
 
+        // Social Media module (Prompt-24)
+        $social_class = '\\SpeedX\\Modules\\Social\\Social';
+        if ( class_exists( $social_class ) ) {
+            $social_instance = new $social_class();
+            if ( method_exists( $social_instance, 'init' ) ) {
+                $social_instance->init();
+                self::$modules['Social'] = $social_instance;
+            }
+        }
+
+        // Register Social Widgets
+        add_action('widgets_init', function() {
+            $follow_widget_class = '\\SpeedX\\Modules\\Social\\FollowWidgets';
+            if ( class_exists( $follow_widget_class ) ) {
+                register_widget( $follow_widget_class );
+            }
+        });
+
         /**
          * Filter the list of registered modules
          *

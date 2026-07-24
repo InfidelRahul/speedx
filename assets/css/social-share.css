@@ -1,0 +1,146 @@
+/* Social Share Buttons & Widgets Styles */
+
+.speedx-share-buttons {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.speedx-share-inline {
+    justify-content: flex-start;
+}
+
+.speedx-share-floating {
+    position: fixed;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 999;
+    flex-direction: column;
+    background: #fff;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.speedx-share-vertical {
+    flex-direction: column;
+}
+
+.speedx-share-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #f3f4f6;
+    color: #374151;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.speedx-share-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.speedx-share-small .speedx-share-btn {
+    width: 32px;
+    height: 32px;
+}
+
+.speedx-share-large .speedx-share-btn {
+    width: 48px;
+    height: 48px;
+}
+
+/* Network Colors */
+.speedx-share-twitter:hover {
+    background-color: #1da1f2;
+    color: #fff;
+}
+
+.speedx-share-facebook:hover {
+    background-color: #1877f2;
+    color: #fff;
+}
+
+.speedx-share-linkedin:hover {
+    background-color: #0a66c2;
+    color: #fff;
+}
+
+.speedx-share-whatsapp:hover {
+    background-color: #25d366;
+    color: #fff;
+}
+
+.speedx-share-pinterest:hover {
+    background-color: #e60023;
+    color: #fff;
+}
+
+.speedx-share-reddit:hover {
+    background-color: #ff4500;
+    color: #fff;
+}
+
+/* Widget Social Icons */
+.speedx-widget-social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.speedx-widget-social .speedx-social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: #f3f4f6;
+    color: #374151;
+    transition: all 0.3s ease;
+}
+
+.speedx-widget-social .speedx-social-link:hover {
+    background-color: #3b82f6;
+    color: #fff;
+    transform: scale(1.1);
+}
+
+.speedx-widget-social svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Dark Mode Support */
+[data-theme="dark"] .speedx-share-floating {
+    background-color: #1f2937;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .speedx-share-btn {
+    background-color: #374151;
+    color: #f3f4f6;
+}
+
+[data-theme="dark"] .speedx-widget-social .speedx-social-link {
+    background-color: #374151;
+    color: #f3f4f6;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .speedx-share-floating {
+        left: 10px;
+        padding: 0.75rem;
+    }
+    
+    .speedx-share-btn {
+        width: 36px;
+        height: 36px;
+    }
+}
