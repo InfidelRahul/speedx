@@ -222,6 +222,16 @@ class Bootstrap {
             }
         }
 
+        // Forms module (Prompt-22)
+        $forms_class = '\\SpeedX\\Modules\\Forms\\FormHandler';
+        if ( class_exists( $forms_class ) ) {
+            $forms_instance = new $forms_class();
+            if ( method_exists( $forms_instance, 'init' ) ) {
+                $forms_instance->init();
+                self::$modules['Forms'] = $forms_instance;
+            }
+        }
+
         /**
          * Filter the list of registered modules
          *
