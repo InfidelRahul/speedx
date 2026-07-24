@@ -12,7 +12,7 @@ namespace SpeedX\Modules\Blog\Layouts;
 
 use SpeedX\Modules\Blog\TemplateParts\Card;
 
-class List {
+class ListLayout {
 
 	/**
 	 * Render the list layout.
