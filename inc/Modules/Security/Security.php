@@ -28,8 +28,12 @@ class Security {
         add_filter('document_title_separator', [$this, 'hide_wp_version']);
         
         // Initialize sub-modules
-        (new Content_Security_Policy())->init();
-        (new Login_Protection())->init();
+        if (class_exists('SpeedX\\Modules\\Security\\Content_Security_Policy')) {
+            new Content_Security_Policy();
+        }
+        if (class_exists('SpeedX\\Modules\\Security\\Login_Protection')) {
+            new Login_Protection();
+        }
     }
 
     /**
