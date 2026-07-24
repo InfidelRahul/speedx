@@ -31,6 +31,11 @@ class Search {
      * @return array
      */
     public function register_query_vars($vars): array {
+        // Ensure $vars is always an array
+        if (!is_array($vars)) {
+            $vars = [];
+        }
+        
         $vars[] = 'speedx_post_type';
         $vars[] = 'speedx_category';
         $vars[] = 'speedx_date_range';
