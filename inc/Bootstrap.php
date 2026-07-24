@@ -250,6 +250,86 @@ class Bootstrap {
             }
         });
 
+        // Search module (Prompt-25)
+        $search_class = '\\SpeedX\\Modules\\Search\\Search';
+        if ( class_exists( $search_class ) ) {
+            $search_instance = new $search_class();
+            if ( method_exists( $search_instance, 'init' ) ) {
+                $search_instance->init();
+                self::$modules['Search'] = $search_instance;
+            }
+        }
+
+        // I18n & RTL module (Prompt-18)
+        $i18n_class = '\\SpeedX\\Modules\\I18n\\I18n';
+        if ( class_exists( $i18n_class ) ) {
+            $i18n_instance = new $i18n_class();
+            if ( method_exists( $i18n_instance, 'init' ) ) {
+                $i18n_instance->init();
+                self::$modules['I18n'] = $i18n_instance;
+            }
+        }
+
+        // Security module (Prompt-19)
+        $security_class = '\\SpeedX\\Modules\\Security\\Security';
+        if ( class_exists( $security_class ) ) {
+            $security_instance = new $security_class();
+            if ( method_exists( $security_instance, 'init' ) ) {
+                $security_instance->init();
+                self::$modules['Security'] = $security_instance;
+            }
+        }
+
+        // SEO module (Prompt-20)
+        $seo_class = '\\SpeedX\\Modules\\SEO\\SEO';
+        if ( class_exists( $seo_class ) ) {
+            $seo_instance = new $seo_class();
+            if ( method_exists( $seo_instance, 'init' ) ) {
+                $seo_instance->init();
+                self::$modules['SEO'] = $seo_instance;
+            }
+        }
+
+        // ACF Integration module (Prompt-21)
+        $acf_class = '\\SpeedX\\Modules\\ACF\\ACF_Integration';
+        if ( class_exists( $acf_class ) ) {
+            $acf_instance = new $acf_class();
+            if ( method_exists( $acf_instance, 'init' ) ) {
+                $acf_instance->init();
+                self::$modules['ACF'] = $acf_instance;
+            }
+        }
+
+        // Analytics module (Prompt-23)
+        $analytics_class = '\\SpeedX\\Modules\\Analytics\\Analytics';
+        if ( class_exists( $analytics_class ) ) {
+            $analytics_instance = new $analytics_class();
+            if ( method_exists( $analytics_instance, 'init' ) ) {
+                $analytics_instance->init();
+                self::$modules['Analytics'] = $analytics_instance;
+            }
+        }
+
+        // Importer module (Prompt-14)
+        $importer_class = '\\SpeedX\\Modules\\Importer\\Importer';
+        if ( class_exists( $importer_class ) ) {
+            $importer_instance = new $importer_class();
+            if ( method_exists( $importer_instance, 'init' ) ) {
+                $importer_instance->init();
+                self::$modules['Importer'] = $importer_instance;
+            }
+        }
+
+        // Templates Library module (Prompt-16)
+        $templates_class = '\\SpeedX\\Modules\\Templates\\TemplatesLibrary';
+        if ( class_exists( $templates_class ) ) {
+            $templates_instance = new $templates_class();
+            if ( method_exists( $templates_instance, 'init' ) ) {
+                $templates_instance->init();
+                self::$modules['Templates'] = $templates_instance;
+            }
+        }
+
         /**
          * Filter the list of registered modules
          *
