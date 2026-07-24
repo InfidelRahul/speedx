@@ -1,1 +1,20 @@
-Nothing needs to be added to the .gitignore file based on the provided changes. The file changes consist only of PHP source code files (.php) being renamed and a PHP source file being modified, which are legitimate project files that should not be ignored.
+# Compiled and binary files
+*.pyc
+__pycache__/
+
+# Dependencies
+vendor/
+composer.lock
+
+# Logs and temp files
+*.log
+*.tmp
+
+# Environment
+.env
+.env.local
+*.env.*
+
+# Editors
+.vscode/
+.idea/

@@ -75,9 +75,9 @@ function speedx_is_feature_enabled( $feature ) {
 }
 
 /**
- * Get SVG icon
+ * Get SVG icon from sprite or inline
  *
- * @param string $name Icon name.
+ * @param string $name Icon name (e.g., 'search', 'menu', 'cart').
  * @param array  $args Optional arguments for the icon.
  * @return string SVG markup
  */
@@ -88,10 +88,52 @@ function speedx_icon( $name, $args = [] ) {
         'desc'  => '',
         'width' => 24,
         'height' => 24,
+        'aria_hidden' => true,
     ];
 
     $args = wp_parse_args( $args, $defaults );
-
+    
+    // Sanitize icon name
+    $name = sanitize_key( $name );
+    $icon_id = 'sx-icon-' . $name;
+    
+    // Build class attribute
+    $classes = trim( 'sx-icon sx-icon--' . $name . ' ' . $args['class'] );
+    
+    // Build title and description for accessibility
+    $title_html = '';
+    $desc_html = '';
+    
+    if ( ! empty( $args['title'] ) ) {
+        $title_html = '<title>' . esc_html( $args['title'] ) . '</title>';
+        $args['aria_hidden'] = false;
+    }
+    
+    if ( ! empty( $args['desc'] ) ) {
+        $desc_html = '<desc>' . esc_html( $args['desc'] ) . '</desc>';
+        $args['aria_hidden'] = false;
+    }
+    
+    // Aria attributes
+    $aria_attrs = '';
+    if ( $args['aria_hidden'] ) {
+        $aria_attrs = ' aria-hidden="true"';
+    } else {
+        $aria_attrs = ' role="img"';
+    }
+    
+    // Use SVG sprite system (inline reference)
+    $svg = sprintf(
+        '<svg class="%s" width="%d" height="%d"%s>%s%s<use href="#%s"></use></svg>',
+        esc_attr( $classes ),
+        intval( $args['width'] ),
+        intval( $args['height'] ),
+        $aria_attrs,
+        $title_html,
+        $desc_html,
+        esc_attr( $icon_id )
+    );
+    
     /**
      * Filter SVG icon output
      *
@@ -99,13 +141,7 @@ function speedx_icon( $name, $args = [] ) {
      * @param string $name The icon name
      * @param array  $args Icon arguments
      */
-    $svg = apply_filters( 'speedx_icon_' . $name, '', $name, $args );
-
-    if ( empty( $svg ) ) {
-        return '';
-    }
-
-    return $svg;
+    return apply_filters( 'speedx_icon_' . $name, $svg, $name, $args );
 }
 
 /**

@@ -50,14 +50,9 @@ class Setup {
             SPEEDX_VERSION
         );
 
-        // Bootstrap Icons (Local fallback)
-        wp_enqueue_style(
-            'speedx-icons',
-            SPEEDX_DIR . '/assets/css/vendor/bootstrap-icons.css',
-            ['speedx-neomorphic'],
-            '1.11.3'
-        );
-
+        // Bootstrap Icons SVG Sprite (inline in footer)
+        // The SVG sprite is included directly in templates via speedx_get_svg_sprite()
+        
         // jQuery 4 (Local version)
         wp_deregister_script('jquery');
         wp_register_script(
@@ -78,6 +73,22 @@ class Setup {
                 SPEEDX_VERSION,
                 true
             );
+        }
+        
+        // Inline SVG Sprite in footer
+        add_action('wp_footer', [$this, 'output_svg_sprite'], 1);
+    }
+
+    /**
+     * Output SVG sprite inline in footer
+     *
+     * @return void
+     */
+    public function output_svg_sprite() {
+        $sprite_file = SPEEDX_DIR . '/assets/images/icons/bootstrap-icons.svg';
+        
+        if ( file_exists( $sprite_file ) ) {
+            echo file_get_contents( $sprite_file ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
         }
     }
 
