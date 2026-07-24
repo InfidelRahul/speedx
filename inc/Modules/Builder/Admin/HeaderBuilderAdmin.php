@@ -1,3 +1,4 @@
+<?php
 /**
  * SpeedX Theme - Header Builder Admin UI
  * 
