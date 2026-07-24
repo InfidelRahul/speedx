@@ -330,6 +330,16 @@ class Bootstrap {
             }
         }
 
+        // Optimization module (Prompt-26)
+        $optimization_class = '\\SpeedX\\Modules\\Optimization\\Optimization';
+        if ( class_exists( $optimization_class ) ) {
+            $optimization_instance = new $optimization_class();
+            if ( method_exists( $optimization_instance, 'init' ) ) {
+                $optimization_instance->init();
+                self::$modules['Optimization'] = $optimization_instance;
+            }
+        }
+
         /**
          * Filter the list of registered modules
          *
